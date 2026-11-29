@@ -96,6 +96,12 @@ code{font-family:var(--font-data);font-size:12px}
 .date small{font-family:var(--font-display);font-size:11px;color:var(--ink-2);margin-left:6px}
 .chips{display:flex;gap:5px;flex-wrap:wrap}
 .chip{font-size:11px;padding:0 7px;border:1px solid var(--ink);border-radius:2px;background:var(--paper-2);white-space:nowrap;line-height:1.6}
+.clk{display:inline-flex;align-items:center;gap:5px;font-size:11px;white-space:nowrap;padding:0 2px 0 8px;border-left:1px solid rgba(255,255,255,.14);color:var(--paper-3)}
+.clk b{font-size:13px;color:var(--paper);font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.clk .mt{position:relative;display:inline-block;width:44px;height:4px;background:rgba(255,255,255,.12)}
+.clk .mt>i{position:absolute;left:0;top:0;bottom:0;background:var(--paper-3)}
+.clk .mt s{position:absolute;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.55)}
+.clk.hot b{color:#ff9b88}.clk.hot .mt>i{background:#d9774a}
 .chip.alert{background:var(--danger);border-color:var(--danger);color:var(--danger-ink)}
 .chip.on{background:var(--ink);color:var(--paper)}
 .month-bar{height:3px;background:var(--paper-3)}
@@ -113,7 +119,7 @@ code{font-family:var(--font-data);font-size:12px}
 .res .d.neg{color:var(--danger)}
 .proj .big.neg{color:var(--danger)}
 .res .d.pos{color:var(--good)}
-.ledger .morebtn{font-size:11px;padding:0 8px}
+.ledger .morebtn{font-size:11px;padding:0 8px;white-space:nowrap;flex:none}
 .meter{position:relative;height:6px;width:70px;border:1px solid var(--ink);background:var(--paper);margin:3px 0 2px}
 .meter i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
 .meter b{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--danger)}
@@ -227,6 +233,7 @@ code{font-family:var(--font-data);font-size:12px}
 .tilepop{position:absolute;pointer-events:auto;z-index:4;background:var(--paper);border:1px solid var(--ink);padding:6px 8px;display:grid;gap:4px;font-size:12px;width:max-content;max-width:230px;box-shadow:0 3px 12px rgba(0,0,0,.35)}
 .tilepop b{font-family:var(--font-display);font-size:14px}
 .tilepop .opts{display:grid;gap:3px}
+.tilepop .opts.grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(46vh,260px);overflow:auto;max-width:300px}.tilepop:has(.opts.grid){max-width:320px}.tilepop .opts.grid button{align-content:start}.tilepop .yl{display:none}
 .tilepop button{font-size:12px;padding:2px 7px;text-align:left;display:grid;line-height:1.3}
 .tilepop button small{font-family:var(--font-data);font-size:10px;color:var(--ink-2)}
 @media (max-width:700px){.menubar>*{flex:none}.tilepop{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:60px;transform:none!important;width:auto;max-width:none}.tilepop .opts{grid-template-columns:1fr 1fr}.side{top:auto;height:62vh;bottom:8px}}
@@ -390,7 +397,8 @@ summary{cursor:pointer;font-weight:600;letter-spacing:.06em}
 .card-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--font-data);font-size:12px;color:var(--ink-2)}
 .card h2{font-family:var(--font-display);font-weight:900;font-size:24px;margin:0;line-height:1.25;text-wrap:balance}
 .card-text{white-space:pre-wrap;line-height:1.8;max-width:65ch}
-.card-note{margin:0;font-size:13px;border-top:1px dotted var(--rule);padding-top:6px}
+.card-body p.say{margin:.55em 0;line-height:1.75;text-wrap:pretty}.card-body p.say + p.say{margin-top:.4em}
+.card-note{margin:0;font-size:13px;border-top:1px dotted var(--rule);padding-top:6px;white-space:pre-line}
 .card-src{margin:0;font-size:12px;color:var(--ink-2)}
 .card-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:10px 18px 16px}
 .name-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0 2px}
@@ -488,8 +496,20 @@ input[type=text],input[type=number],textarea,select{border-color:var(--rule);bor
 .topbar2 .res.pill{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:7px;align-items:center;padding:3px 11px 3px 5px;background:rgba(255,255,255,.05);border:1px solid var(--edge);border-radius:9px}
 .topbar2 .res.pill .k{font-size:10px;line-height:1.2;color:var(--paper-3)}
 .topbar2 .res.pill .vv{display:flex;align-items:baseline;gap:5px;line-height:1.15}
-.topbar2 .lead{display:flex;align-items:center;gap:4px 16px;padding:3px 14px 3px 5px;border:1px solid rgba(232,163,61,.55);border-radius:9px;background:rgba(232,163,61,.1);font:inherit;flex:none;text-align:left}
-.topbar2 .lead:hover{background:rgba(232,163,61,.18)}
+.topbar2 .lead{display:flex;align-items:center;gap:4px 16px;padding:3px 12px;border:1px solid var(--edge);border-radius:3px;background:rgba(255,255,255,.04);font:inherit;flex:none;text-align:left;color:inherit}
+.topbar2 .lead:hover{background:rgba(255,255,255,.09)}
+.topbar2 .hstat{flex:none;display:grid;grid-template-columns:auto;grid-template-rows:auto auto;align-content:center;padding:0 12px;border-left:1px solid rgba(255,255,255,.12);white-space:nowrap;line-height:1.15}
+.topbar2 .hstat .k{font-size:10px;color:var(--paper-3);letter-spacing:.06em}
+.topbar2 .hstat .v{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.topbar2 .hstat .v small{font-size:11px;font-weight:400;color:var(--paper-3)}
+.topbar2 .hstat .d{font-size:11px;color:var(--paper-3);font-variant-numeric:tabular-nums}
+.topbar2 .hstat .d.neg{color:#ff9b88}
+.topbar2 .hstat{grid-template-columns:auto auto;column-gap:6px}
+.topbar2 .hstat.joy{grid-template-columns:auto auto}.topbar2 .hstat.joy .k{grid-column:2}.topbar2 .hstat.joy .v{grid-column:2}
+.joyslot{grid-row:1/3;grid-column:1;position:relative;width:44px;height:40px;margin:-6px 2px -6px -8px}
+#joypet{position:absolute;left:0;top:0;width:44px;height:40px;overflow:visible;color:#c7653a;fill:currentColor;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;transform-origin:50% 50%}
+#joypet.drag{cursor:grabbing}#joypet .pet-sm{fill:none;stroke:currentColor;stroke-width:.6;opacity:.75}#joypet .pet-wisp{fill:none;stroke:currentColor;stroke-width:.55;opacity:.6;stroke-linecap:round}#joypet .pet-ln{fill:none;stroke:currentColor;stroke-width:.8;stroke-linecap:round}
+.topbar2 .hstat .k{grid-column:1/3}.topbar2 .hstat .d{align-self:baseline}
 .lead .lg{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:7px;align-items:center}
 .lead .lg .k{font-size:10px;line-height:1.2;color:var(--paper-3)}
 .lead .lg .v{font-size:17px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -638,7 +658,7 @@ input[type=text],input[type=number],textarea,select{border-color:var(--rule);bor
     <div class="tb-left">
       <b class="tb-brand">Talamo</b>
       <span class="date"><span id="d-date">1868年6月</span><small id="d-tz"></small></span>
-      <span class="chip" id="chip-season">夏</span><span class="chip" id="chip-sea">海路開</span><span class="chip" id="chip-away" hidden></span><span class="chip alert" id="chip-qing" hidden></span><button type="button" class="chip alert" id="chip-ty" hidden title="點一下：把靠水邊、還沒加固的地方全部排進加固">颱風</button>
+      <span class="chip" id="chip-season">夏</span><span class="chip" id="chip-sea">海路開</span><span class="clk" id="clk-vis"></span><span class="clk" id="clk-up"></span><span class="chip" id="chip-away" hidden></span><span class="chip alert" id="chip-qing" hidden></span><button type="button" class="chip alert" id="chip-ty" hidden title="點一下：把靠水邊、還沒加固的地方全部排進加固">颱風</button>
       <span class="month-bar" aria-hidden="true"><i id="month-prog"></i></span>
     </div>
     <section class="ledger" id="ledger" aria-label="帳冊"></section>
@@ -1183,7 +1203,7 @@ function inPoly(x, y, poly) {
 const DEFAULT_RULES = {
   rv: 32,   // 規則版本：時間單位或欄位大改時加一，舊的調參存檔就不套用
   time: { secondsPerDay: 2, startYear: 1868, startMonth: 5, endYear: 1908, endMonth: 12 },
-  buyout: { from: 1898, m: 5, k: 1, milCap: 0.25, milRef: 250, milMid: 66, milPen: 0.15, prodYears: 5, aiyu: 0.5, toilFrom: 6, toilTo: 10, toilMax: 0.25,   /* toil*：日均謀生超過 toilFrom 時，估值加計產業價值的一部分，toilTo 時加滿 toilMax；只獎勵壓榨，不懲罰（只進估值） */   /* aiyu：內陸緊張 100 時，隘勇線經費佔產業價值的比例 */   /* milMid 66＝營地升到石稜堡（72）扣掉營地的 6：至少要有石稜堡才不被折減 */ scout: 15, panic: 2 },   // milPen：完全沒添武裝時估值折減多少；milMid：武裝到多少不加不減
+  buyout: { from: 1898, m: 5, k: 1, milCap: 0.25, milRef: 250, milMid: 66, milPen: 0.15, prodYears: 5, aiyu: 0.5, toilFrom: 6, toilTo: 10, toilMax: 0.25, noDeed: 0.5,   /* noDeed：沒有成文土地契約的土地（頭目口頭讓出的）佔開放土地的比例 × noDeed＝估值折減 */   /* toil*：日均謀生超過 toilFrom 時，估值加計產業價值的一部分，toilTo 時加滿 toilMax；只獎勵壓榨，不懲罰（只進估值） */   /* aiyu：內陸緊張 100 時，隘勇線經費佔產業價值的比例 */   /* milMid 66＝營地升到石稜堡（72）扣掉營地的 6：至少要有石稜堡才不被折減 */ scout: 15, panic: 2 },   // milPen：完全沒添武裝時估值折減多少；milMid：武裝到多少不加不減
     // panic：特使來之前幾個月，媽振館來報「日本兵要打過來」並開始倒數（3 月報、4 月開海可買槍、5 月特使到）
     // scout：特使來之前幾個月先有蘇澳上岸的傳聞
     // milCap：武裝給估值的加成上限；塔拉摩守備力＋Lamo 防禦到 milRef 就加滿。只影響估值，不影響結算分數
@@ -1256,7 +1276,7 @@ const DEFAULT_RULES = {
     dock: { wood: 12, work: 24, crew: 3 },
     // 劇與休憩：use＝坐在裡面的人每人每月用掉多少（缺一樣效果減半）
     tobw: { wood: 8, work: 15, crew: 2, slots: 2 },
-    sugarw: { wood: 30, silver: 60, work: 30, crew: 4, slots: 6, months: [12, 1, 2, 3] },   // 蔗廍：只在榨季開工，要很多人手
+    sugarw: { wood: 30, silver: 60, work: 30, crew: 4, slots: 6, months: [10, 11, 12, 1, 2, 3] },   // 蔗廍：只在榨季開工，要很多人手
     euca: { wood: 4, silver: 20, work: 10, crew: 2, grow: 6, slots: 1 },   // 尤加利林：種下 6 個月後要派一人採伐（看山）
     pearl: { wood: 10, silver: 100, work: 10, crew: 2, slots: 1, grow: 6, tendYield: 4, every: 4, visitH: 4 },   // 珍珠養殖場：種下 6 個月後開始收
     quarry: { wood: 40, silver: 40, work: 40, crew: 4, slots: 4, perWorker: 3, max: 3 },   // 採石場：每人每月材料 3，冬夏一樣
@@ -1350,7 +1370,7 @@ const DEFAULT_RULES = {
   // 工時換算：後台的人力配置換成「每人每日幾小時」。visit＝照料人下田那天；forage＝閒著的人順手採集；day＝醒著的時數；
   // easy＝每天做到幾小時以內不覺得累；toil＝超過的每小時每月扣多少逸樂；goal＝目標卡上的謀生工時門檻
   hourSplit: { tobw: { craft: 0.8, mat: 0.2 }, hempw: { craft: 0.8, mat: 0.2 }, brew3: { craft: 0.75, mat: 0.25 }, brew4: { craft: 0.5, mat: 0.5 } },   // 工時分類：能賣的部分算營造（謀生），自己用的部分算文作（使用者定的比例）；蔗廍、珍珠照實際賣出比例另算（sugarSplit、pearlSplit）
-  hours: { workdays: 22, visit: 8, fish: 8, forage: 4, wood: 8, euca: 4, build: 8, guard: 8, craft: 6, region: 8, day: 14, easy: 3, toil: 0.35, goal: 3 },
+  hours: { workdays: 26, visit: 8, fish: 8, forage: 4, wood: 8, euca: 4, build: 8, guard: 8, craft: 6, region: 8, day: 14, easy: 3, toil: 0.35, goal: 3 },   // goal：實際每天平均謀生時數要低於此；畫面上的線跟著換算成工作日時數
   // 逸樂⇄文化：joyCult＝逸樂每高於（低於）50 一半，文化累積 ×(1±joyCult)；nodeJoy＝每解鎖一個文化節點，每月逸樂 +nodeJoy
   link: { joyCult: 0.4, nodeJoy: 0.2 },
   // 逸樂的用途：以 50 為中點，每高（低）50，各項 ±（數字）
@@ -1365,7 +1385,7 @@ const DEFAULT_RULES = {
   // crew：至少幾個人在才會有進度；spread：品質的亂數幅度（±）
   art: { days: 45, crew: 3, spread: 2.2, costGrow: 0.15, joyPer: 0.12, recruitPer: 0.05, tier: [7.5, 9], tierJoy: [1, 2, 4], photoLearn: 60, photoSilver: 5,
     types: { story: ['傳說', 120, 'yi1'], song: ['歌謠', 160, 'yi2'], carve: ['雕刻', 220, 'yi3'], cloth: ['衣飾', 260, 'yi4'], paint: ['繪畫', 320, 'yi5'], photo: ['攝影', 260, 'photo'] } },
-  rodo: { hours: 2, boost: 0.05 },   // 勞働！：所有人工時 ×hours，產值只多 boost
+  rodo: { hours: 2, boost: 0.05, joy: 10 },   // 勞働！：所有人工時 ×hours，產值只多 boost；開著的時候每個人逸樂目標 −joy（定額）
   joy: { base: 60, pull: 0.3, leisK: 8, leisMax: 20, labor: 3, boreAfter: 3, bore: 2, boreMax: 10, quitGap: 15, rest: 1, noReturn: 3, crowd: 10, sick: 8, leMax: 3, hall: 2 },   // hall：有會所，每個人的逸樂目標 +hall（原本荷恩宅的固定加成移過來）   // 逸樂（第 3 項第一版）：每人每月往自己的目標靠 pull；目標＝base＋自己參與的閒逸（每日平均 × leisK，最多 leisMax）−（自己工時 − 3）× labor −無聊（同一份工做滿 boreAfter 個月後每月 −bore，最多 −boreMax）−臭／熱 −住處不足 crowd −病傷 sick ±全村的樂（最多 leMax）＋頭人、荷恩宅、文化樹效果；無聊到比全村平均低 quitGap 就不幹，純休息 rest 個月，之後 noReturn 個月自理不會再派回同一種工
   morale: { still: 8, stink: 8, lePer: 1.2, lePeace: 0.25, hunger: 18, sick: 4, crowd: 6, recover: 5, desert: 0.06, desertBelow: 25 },
   health: { sickBase: 0.01, sickCrowd: 0.08, sickHunger: 0.15, death: 0.12, recover: 0.5 },
@@ -1375,7 +1395,9 @@ const DEFAULT_RULES = {
   clinic: { qual: 8, perDoc: 8, sickMul: 0.5, death: 0.03, cureFrom: 1, cure: 0.7, birthMul: 1.5, wreckMonths: [11, 12, 1, 2], wreckP: 0.2, wreckN: [3, 10], ward: 12, food: 2, leaveM: 4, hongMin: 400, hongVis: 3, junkPay: 40, junkVis: 1, junkStay: [1, 2], ignoreVis: 2, taleQ: 10, sickFloor: [2, 3] },   // 船難傳說一律是經典（品質 ≥ 9）   // sickFloor：醫館沒在運作時，船難的人水土不服一個個死去，開海時剩這麼多人，默默送走
   clocks: { spareGrass: 24, visDecay: 0.5, visFloor: [[50, 25], [100, 50]], uplandPerOutpost: 0.4, outpostIdle: 12, outpostWarn: 9, uplandDecay: 0.75, uplandStill: 0.75, uplandClear: 0.25, inquiry: 25, report: 50, consul: 75, evict: 100 },
   typhoon: { chance: 0.35, warnDays: 5, exposeR: 2, braceWork: 1, braceWood: 1, repairFrac: 0.4 },   // exposeR：幾格內有溪或海就算靠水；repairFrac：修理＝新蓋工作量與材料的幾成
-  fear: { months: 6, n: 3, joy: 15 },   // 恐懼：最近 months 個月被夜襲得手 n 次以上，全村每人的逸樂目標 −joy × 守夜缺額比例（站滿就沒有）
+  fear: { months: 6, n: 3, joy: 15 },
+  squat: { kavJoy: 10, trees: 6, blds: 3, found: 8, foundVis: 5, upland: 2, vis: 1.5, grow: 0.3, kMax: 5, raidK: 0.3, aim: 3, mul: 1.5, feastMul: 1.5 },   // 偷開地：竹橋可以通到沒有合約的下一塊地；那塊地的林地少了 trees 格、或多了 blds 棟建築（不算路、橋、清林）就被發現（內陸緊張 +found、可見度 +foundVis），之後每月 +upland／+vis × 滾雪球係數（1＋發現後月數 × grow，最多 kMax）；夜襲機率 ×（1＋raidK × 係數），偏打那塊地（aim 倍）；補救合約價格 × mul，補救宴會要 landGift × feastMul
+  gift: { winePct: 0.8, wineLo: 30, wineHi: 300, foodPct: 0.1, foodLo: 20, foodHi: 80, foodPer: 5, wineSilver: 3, back: 3, backMul: 1.2, backMillet: 0.7, backRattan: 0.3, land1: 6, land2: 14, clean: 12, landGift1: 120, landGift2: 250, lapse: 12, shame: 1, retry: 6 },   // 山上往來：辦宴會時可以請山上的人（內陸緊張低於 raid.from 才會來）；請了就狂歡：另外喝掉庫存酒的 winePct（至少 wineLo、最多 wineHi，不夠就喝光；各種酒照比例）、吃掉糧食庫存的 foodPct（foodLo～foodHi，不夠就吃光），全部算送給山上的禮（單位＝酒，糧 foodPer 折一）；山上 back 個月後回禮 backMul 倍（小米酒、藤）；每回一次禮算一次往來；往來 land1／land2 次、clean 個月內沒被夜襲、不欠禮，頭目來把地讓出來（收下就欠 landGift）；欠禮滿 lapse 個月，每月內陸緊張 +shame
   raid: { range: 6, every: 10, from: 30, pLo: 0.05, pHi: 0.25, hiAt: 80, shortMul: 3, burn: [[30, 1], [60, 2], [80, 3]], burnWork: 1.0, burnMat: 0.6, trample: 1, joy: 6, attackMin: 2, attackMax: 7, attackPerUpland: 0.06, steal: 6, release: 4 },   // 夜襲：每 every 天擲一次；內陸緊張 from 以下不來，from→hiAt 機率 pLo→pHi；燒 burn 處（大建築優先），田被踏壞要重新開墾 trample 個月；全體逸樂 −joy（暫定，逸樂公式重做時再定）；該守夜的人主堡與望樓站不下時，逸樂懲罰最多 ×shortMul（全部站不下時），蓋望樓把人補滿就回到 ×1
   watch: { share: [[30, 0.05], [50, 0.1], [70, 0.15], [90, 0.2]] },   // 內陸緊張逼出的守夜：總人口的幾成，每人一班 8 小時，先進主堡再上望樓,
 };
@@ -1388,8 +1410,10 @@ const TUNE = [
   ['田的物種（產出比例）', [['crops.rice.food', '稻田：糧', 0, 2, 0.05], ['crops.rice.cash', '稻田：經濟', 0, 2, 0.05], ['crops.rice.ccrop', '稻田：文化', 0, 2, 0.05], ['crops.rice.winter', '稻田：冬季倍率', 0, 1, 0.05], ['crops.yam.food', '甘薯田：糧', 0, 2, 0.05], ['crops.yam.cash', '甘薯田：經濟', 0, 2, 0.05], ['crops.yam.ccrop', '甘薯田：文化', 0, 2, 0.05], ['crops.yam.winter', '甘薯田：冬季倍率', 0, 1, 0.05], ['crops.taro.food', '芋頭田：糧', 0, 2, 0.05], ['crops.taro.cash', '芋頭田：經濟', 0, 2, 0.05], ['crops.taro.ccrop', '芋頭田：文化', 0, 2, 0.05], ['crops.taro.winter', '芋頭田：冬季倍率', 0, 1, 0.05], ['field.wildDays', '田幾天沒人來就荒掉', 5, 90, 1], ['field.regrow', '荒掉後重新開墾幾個月', 0, 6, 1], ['buildings.garden.every', '菜園：每幾天要有人去', 1, 30, 1], ['buildings.f_rice.every', '稻田：每幾天要有人去', 1, 30, 1], ['buildings.f_taro.every', '芋頭田：每幾天要有人去', 1, 30, 1], ['buildings.f_yam.every', '甘薯田：每幾天要有人去', 1, 30, 1], ['buildings.f_potato.every', '馬鈴薯田：每幾天要有人去', 1, 30, 1], ['buildings.f_tobacco.every', '菸草田：每幾天要有人去', 1, 30, 1], ['buildings.f_tea.every', '茶園：每幾天要有人去', 1, 30, 1], ['buildings.f_millet.every', '粟田：每幾天要有人去', 1, 30, 1], ['buildings.f_hemp.every', '麻田：每幾天要有人去', 1, 30, 1], ['buildings.f_cane.every', '甘蔗田：每幾天要有人去', 1, 30, 1], ['crops.potato.food', '馬鈴薯田：糧', 0, 2, 0.05], ['crops.potato.cash', '馬鈴薯田：經濟', 0, 2, 0.05], ['crops.potato.ccrop', '馬鈴薯田：文化', 0, 2, 0.05], ['crops.potato.winter', '馬鈴薯田：冬季倍率', 0, 1, 0.05], ['crops.tobacco.food', '菸草田：糧', 0, 2, 0.05], ['crops.tobacco.cash', '菸草田：經濟', 0, 2, 0.05], ['crops.tobacco.ccrop', '菸草田：文化', 0, 2, 0.05], ['crops.tobacco.winter', '菸草田：冬季倍率', 0, 1, 0.05], ['crops.millet.food', '粟田：糧', 0, 2, 0.05], ['crops.millet.cash', '粟田：經濟', 0, 2, 0.05], ['crops.millet.ccrop', '粟田：文化', 0, 2, 0.05], ['crops.millet.winter', '粟田：冬季倍率', 0, 1, 0.05], ['crops.hemp.food', '麻田：糧', 0, 2, 0.05], ['crops.hemp.cash', '麻田：經濟', 0, 2, 0.05], ['crops.hemp.ccrop', '麻田：文化', 0, 2, 0.05], ['crops.hemp.winter', '麻田：冬季倍率', 0, 1, 0.05], ['crops.cane.food', '甘蔗田：糧', 0, 2, 0.05], ['crops.cane.cash', '甘蔗田：經濟', 0, 2, 0.05], ['crops.cane.ccrop', '甘蔗田：文化', 0, 2, 0.05], ['crops.cane.winter', '甘蔗田：冬季倍率', 0, 1, 0.05], ['crops.tea.food', '茶園：糧', 0, 2, 0.05], ['crops.tea.cash', '茶園：經濟', 0, 2, 0.05], ['crops.tea.ccrop', '茶園：文化', 0, 2, 0.05], ['crops.tea.winter', '茶園：冬季倍率', 0, 1, 0.05]]],
   ['建築', [['buildings.fort1.wood', '柵堡材料', 0, 80, 1], ['buildings.fort2.wood', '石稜堡材料', 0, 120, 1], ['buildings.fort2.cap', '石稜堡住處', 10, 200, 5], ['buildings.hut.cap', '每座小屋住處', 1, 20, 1]]],
   ['建造費用', [['buildings.f_tea.silver', '茶園要銀', 0, 200, 5], ['buildings.f_cane.silver', '甘蔗田要銀', 0, 200, 5], ['buildings.f_tobacco.silver', '菸草田要銀', 0, 200, 5], ['buildings.still.silver', '腦灶要銀', 0, 200, 5], ['buildings.hall.food', '會所要糧', 0, 200, 5], ['buildings.hall2.ccrop', '會所擴建一：文化作物', 0, 100, 1], ['buildings.hall2.culture', '會所擴建一：文化點', 0, 100, 1], ['buildings.hall3.ccrop', '會所擴建二：文化作物', 0, 200, 1], ['buildings.hall3.culture', '會所擴建二：文化點', 0, 200, 1], ['buildings.f_millet.ccrop', '粟田要文化作物', 0, 50, 1], ['buildings.f_millet.culture', '粟田要文化點', 0, 50, 1], ['buildings.f_hemp.ccrop', '麻田要文化作物', 0, 50, 1], ['buildings.f_hemp.culture', '麻田要文化點', 0, 50, 1]]],
-  ['軍事與清軍', [['qing.perVis', '每點可見度加清軍兵力', 0, 2, 0.05], ['qing.fixMonths', 'Lamo 擋下清軍後要修幾個月', 0, 12, 1], ['qing.die', 'Lamo 守不住時駐守的人死亡機率', 0, 1, 0.05], ['qing.hurt', 'Lamo 守不住時駐守的人受傷機率', 0, 1, 0.05], ['qing.earlyWithin', '可見度高時，幾個月內的清軍會提早來', 0, 60, 1], ['lamo.visCut', 'Lamo 每點防禦每月讓可見度多降', 0, 0.05, 0.001], ['qing.road.food', '1874 開路：送糧', 0, 200, 5], ['buyout.from', '總督特使從哪一年開始來', 1868, 1908, 1], ['buyout.k', '會社資本＝估價 ×', 0, 3, 0.05], ['buyout.milCap', '武裝讓估值最多加成', 0, 1, 0.05], ['buyout.milRef', '武裝到多少加成就滿', 10, 300, 5], ['buyout.milMid', '武裝到多少不加不減', 0, 100, 1], ['buyout.milPen', '完全沒武裝時估值折減', 0, 0.5, 0.01], ['buyout.prodYears', '產業以幾年產值計入估值', 0, 20, 1], ['buyout.aiyu', '內陸緊張 100 時隘勇經費佔產業的比例', 0, 1, 0.05], ['buyout.toilFrom', '耐勞加計：日均謀生從幾時起算', 0, 14, 0.5], ['buyout.toilTo', '耐勞加計：幾時加滿', 1, 16, 0.5], ['buyout.toilMax', '耐勞加計：加滿時佔產業的比例', 0, 1, 0.05], ['mil.gunBonus', '每支槍讓一名守備強多少', 0, 2, 0.05], ['qing.rand', '兵力亂數幅度', 0, 40, 1], ['qing.early', '可見度到多少清軍提早來', 10, 150, 1], ['sea.gunPrice', '蘇澳灣槍價（銀）', 1, 60, 1]]],
+  ['軍事與清軍', [['qing.perVis', '每點可見度加清軍兵力', 0, 2, 0.05], ['qing.fixMonths', 'Lamo 擋下清軍後要修幾個月', 0, 12, 1], ['qing.die', 'Lamo 守不住時駐守的人死亡機率', 0, 1, 0.05], ['qing.hurt', 'Lamo 守不住時駐守的人受傷機率', 0, 1, 0.05], ['qing.earlyWithin', '可見度高時，幾個月內的清軍會提早來', 0, 60, 1], ['lamo.visCut', 'Lamo 每點防禦每月讓可見度多降', 0, 0.05, 0.001], ['qing.road.food', '1874 開路：送糧', 0, 200, 5], ['buyout.from', '總督特使從哪一年開始來', 1868, 1908, 1], ['buyout.k', '會社資本＝估價 ×', 0, 3, 0.05], ['buyout.milCap', '武裝讓估值最多加成', 0, 1, 0.05], ['buyout.milRef', '武裝到多少加成就滿', 10, 300, 5], ['buyout.milMid', '武裝到多少不加不減', 0, 100, 1], ['buyout.milPen', '完全沒武裝時估值折減', 0, 0.5, 0.01], ['buyout.prodYears', '產業以幾年產值計入估值', 0, 20, 1], ['buyout.aiyu', '內陸緊張 100 時隘勇經費佔產業的比例', 0, 1, 0.05], ['buyout.toilFrom', '耐勞加計：日均謀生從幾時起算', 0, 14, 0.5], ['buyout.toilTo', '耐勞加計：幾時加滿', 1, 16, 0.5], ['buyout.toilMax', '耐勞加計：加滿時佔產業的比例', 0, 1, 0.05], ['buyout.noDeed', '無成文契約土地：每 1 成折減估值幾成', 0, 1, 0.05], ['mil.gunBonus', '每支槍讓一名守備強多少', 0, 2, 0.05], ['qing.rand', '兵力亂數幅度', 0, 40, 1], ['qing.early', '可見度到多少清軍提早來', 10, 150, 1], ['sea.gunPrice', '蘇澳灣槍價（銀）', 1, 60, 1]]],
   ['宴會', [['feast.food', '每場花糧', 0, 200, 5], ['feast.ccrop', '每場花文化作物', 0, 100, 1], ['feast.joy', '全體逸樂上升（乘宴會力）', 0, 50, 1], ['feast.culture', '得文化點（乘宴會力）', 0, 50, 1], ['feast.recruit', '平均自來入夥人數（乘宴會力）', 0, 6, 0.1], ['feast.cooldown', '幾個月能辦一次', 1, 12, 1]]],
+  ['偷開地', [['squat.kavJoy', '橋通了到補救前：噶瑪蘭人逸樂目標 −', 0, 30, 1], ['squat.trees', '林地少幾格會被發現', 1, 60, 1], ['squat.blds', '建築多幾棟會被發現', 1, 30, 1], ['squat.found', '被發現時內陸緊張 +', 0, 40, 1], ['squat.foundVis', '被發現時可見度 +', 0, 40, 1], ['squat.upland', '之後每月內陸緊張 +（乘係數）', 0, 5, 0.1], ['squat.vis', '之後每月可見度 +（乘係數）', 0, 5, 0.1], ['squat.grow', '係數每月增加', 0, 1, 0.05], ['squat.kMax', '係數上限', 1, 10, 0.5], ['squat.raidK', '夜襲機率 ×（1＋這個 × 係數）', 0, 2, 0.05], ['squat.aim', '夜襲偏打那塊地（倍）', 1, 10, 0.5], ['squat.mul', '補救合約價格倍數', 1, 4, 0.1], ['squat.feastMul', '辦宴會修補關係：土地禮的倍數', 1, 4, 0.1]]],
+  ['山上往來', [['gift.winePct', '請山上的人：喝掉庫存酒的比例', 0, 1, 0.05], ['gift.wineLo', '至少喝掉酒', 0, 200, 5], ['gift.wineHi', '最多喝掉酒', 0, 1000, 10], ['gift.foodPct', '吃掉糧食庫存的比例', 0, 1, 0.05], ['gift.foodLo', '至少吃掉糧', 0, 400, 10], ['gift.foodHi', '最多吃掉糧', 0, 1000, 10], ['gift.foodPer', '糧幾單位折一單位酒（算禮）', 1, 20, 1], ['gift.wineSilver', '一單位酒折幾銀（抵地租）', 0.5, 20, 0.5], ['gift.back', '幾個月後山上回禮', 1, 12, 1], ['gift.backMul', '回禮是收到的幾倍', 0.2, 3, 0.1], ['gift.backMillet', '回禮每單位給小米酒', 0, 5, 0.1], ['gift.backRattan', '回禮每單位給藤', 0, 5, 0.1], ['gift.land1', '往來幾次頭目讓出兩溪之間', 1, 40, 1], ['gift.land2', '往來幾次頭目讓出南溪以南（累計）', 1, 80, 1], ['gift.clean', '最近幾個月沒被夜襲', 0, 999, 1], ['gift.landGift1', '收下兩溪之間，欠山上的禮', 0, 400, 5], ['gift.landGift2', '收下南溪以南，欠山上的禮', 0, 800, 5], ['gift.lapse', '欠禮幾個月開始難堪', 1, 48, 1], ['gift.shame', '之後每月內陸緊張 +', 0, 5, 0.5], ['gift.retry', '婉拒後幾個月再來', 1, 24, 1]]],
   ['洋行債務（重新開局後生效）', [['debt.total', '開局欠美利士洋行（銀）', 0, 1500, 10], ['debt.installment', '每期應付（銀）', 5, 300, 5], ['debt.every', '幾個月一期', 1, 12, 1], ['debt.lateInterest', '遲付的那期加收利息', 0, 1, 0.05], ['debt.lateVis', '遲付時可見度上升（一年只算一次）', 0, 30, 1], ['debt.bank.vis', '洋行破產時可見度下降', 0, 50, 1]]],
   ['蘇澳灣', [['sea.foodSellPrice', '賣糧價（銀）', 0.1, 5, 0.1], ['sea.sugarPrice', '糖價（銀）', 1, 20, 0.5], ['sea.sakePrice', '清酒價（銀）', 0.5, 20, 0.5], ['sea.pearlPrice', '珍珠價（銀）', 1, 60, 1], ['sea.whiskyPrice', '威士忌價（銀）', 1, 40, 0.5], ['sea.cashPrice', '經濟作物價（銀）', 0.2, 10, 0.1], ['sea.camphorPrice', '樟腦價（銀）', 1, 40, 1], ['sea.rattanPrice', '藤價（銀）', 0.2, 6, 0.1], ['sea.coalPrice', '煤價（銀）', 0.2, 10, 0.1], ['sea.windLoss', '季風中每段航程失事機率', 0, 1, 0.05], ['sea.typhoonLoss', '颱風中失事機率', 0, 1, 0.05], ['sea.visibility', '每趟船增加可見度', 0, 15, 0.5], ['land.carry', '越嶺每名挑夫負重', 2, 40, 1], ['land.risk', '越嶺每段出事機率', 0, 0.5, 0.01]]],
   ['招募', [['recruit.base', '基本候選人數', 0, 8, 1], ['recruit.perTalk', '招募者每點「交」加人數', 0, 1, 0.02], ['recruit.perSilver', '每 1 銀預算加人數', 0, 0.2, 0.005], ['recruit.kavalan', '噶瑪蘭人安家費（銀）', 0, 40, 1], ['recruit.han', '漢人安家費（銀）', 0, 40, 1], ['recruit.headman', '頭人安家費（銀）', 0, 80, 1], ['recruit.headChance', '候選人是頭人的機率', 0, 0.6, 0.01], ['recruit.visPer', '每帶回一人增加可見度', 0, 5, 0.1], ['recruit.hostBase', '在港遇阻的基本機率', 0, 1, 0.01]]],
@@ -1442,9 +1466,10 @@ const VAL_GOODS = [['cash', '經濟作物', 'cashPrice'], ['camphor', '樟腦', 
 const valPrice = (R, k) => R.sea[VAL_GOODS.find((g) => g[0] === k)[2]] * R.lease2.rate;
 const assetsOf = (st, R) => (st.res.silver || 0) + VAL_GOODS.reduce((a, [k]) => a + (st.res[k] || 0) * valPrice(R, k), 0);   // 家底：現銀＋可賣的貨（不算糧）
 const prodOf = (st) => { const h = st.prodHist || []; return h.length ? h.reduce((a, v) => a + v, 0) / h.length : 0; };   // 生產力：近 12 個月平均
+function leaseOf(st, R) { const mul = squatMul(st, R, 2), L = JSON.parse(JSON.stringify(R.lease)); if (mul !== 1) { L.hong.debt = Math.round(L.hong.debt * mul); L.machun.debt = Math.round(L.machun.debt * mul); L.self.silver = Math.round(L.self.silver * mul); L.self.wine = Math.round(L.self.wine * mul * 10) / 10; } L.mul = mul; return L; }   // 補救合約：被發現之後價錢加 squat.mul 倍
 function land2Offer(st, R, k) {
-  const L = R.lease2, C = L[k], A = assetsOf(st, R), P = Math.max(prodOf(st), L.minProd), down = Math.max(A * C.down, P * C.downM);
-  return { A, P, down, short: Math.max(0, down - A), debt: C.debt ? P * C.debt : 0, ok: k !== 'self' || A >= down };
+  const L = R.lease2, C = L[k], A = assetsOf(st, R), P = Math.max(prodOf(st), L.minProd), mul = squatMul(st, R, 3), down = Math.max(A * C.down, P * C.downM) * mul;
+  return { A, P, mul, down, short: Math.max(0, down - A), debt: C.debt ? P * C.debt * mul : 0, ok: k !== 'self' || A >= down };
 }
 const useTxt = (rr) => [...(rr.alc ? [['酒', rr.alc]] : []), ...Object.entries(rr.use || {}).map(([k, v]) => [USE_NAME[k] || k, v])].map(([n, v]) => `${n} ${v}`).join('、');   // 場所每人每月用掉的東西
 const USE_NAME = { hemp: '大麻', smoke: '菸', ccrop: '文化作物' };
@@ -1457,12 +1482,43 @@ function forestLeft(st) {
   return n / Math.max(1, FOREST12);
 }
 const ZONE_C = { 2: [24, 20], 3: [40, 42] };
+const ZONE_N = ZONE.reduce((o, z) => { if (z) o[z] = (o[z] || 0) + 1; return o; }, {});   // 各區格數（算無契約土地的比例）
 const inTerr = (st, x, y, w = 1, h = 1) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) { if (i < 0 || j < 0 || i >= MX || j >= MY) return false; const z = zoneAt(i, j); if (z && !(st.zones || { 1: 1 })[z]) return false; } return true; };
 // 已開放分區的外框（鏡頭只在這裡面移動）
 function openBox(st) { if (!st.zones) st.zones = { 1: 1 }; let a = [MX, MY, 0, 0]; for (let y = 0; y < MY; y++) for (let x = 0; x < MX; x++) { const z = zoneAt(x, y); if (z && st.zones[z]) { a[0] = Math.min(a[0], x); a[1] = Math.min(a[1], y); a[2] = Math.max(a[2], x + 1); a[3] = Math.max(a[3], y + 1); } } return a; }
 // 竹橋：蓋在溪上，一邊碰得到已開放的地，另一邊（3 格內）有還沒開放的地
 function bridgeNear(st, x, y) { let any = false; for (let j = y - 2; j <= y + 2; j++) for (let i = x - 2; i <= x + 2; i++) { if (i < 0 || j < 0 || i >= MX || j >= MY) continue; const z = zoneAt(i, j); if (!z) continue; if (!st.zones[z]) return false; any = true; } return any; }   // 周圍的陸地全都已開放才行
 function bridgeTargets(st, x, y) { let near = false; const far = new Set(); for (let j = y - 3; j <= y + 3; j++) for (let i = x - 3; i <= x + 3; i++) { if (i < 0 || j < 0 || i >= MX || j >= MY) continue; const z = zoneAt(i, j); if (!z || (z === 2 && !(st.rights || {})[2] && !st.zones[2])) continue; if (st.zones[z]) { if (Math.abs(i - x) <= 2 && Math.abs(j - y) <= 2) near = true; } else far.add(z); } return near ? [...far] : []; }
+// 偷開地：竹橋一岸是已開放的地，另一岸是緊鄰的下一塊還沒開放的地
+function squatTarget(st, x, y) { let near = false; const far = new Set(); for (let j = y - 2; j <= y + 2; j++) for (let i = x - 2; i <= x + 2; i++) { if (i < 0 || j < 0 || i >= MX || j >= MY) continue; const z = zoneAt(i, j); if (!z) continue; if (st.zones[z]) near = true; else far.add(z); } if (!near || far.size !== 1) return 0; const z = [...far][0]; return st.zones[z - 1] ? z : 0; }
+const squatOf = (st, z) => { const q = (st.squat || {})[z]; return q && !(st.rights || {})[z] ? q : null; };   // 開了但還沒補救
+const squatOn = (st, z) => { const q = squatOf(st, z); return !!(q && q.since != null); };   // 已經被發現
+const squatK = (st, R, z) => { const q = squatOf(st, z); return q && q.since != null ? Math.min(R.squat.kMax, 1 + (st.stats.months - q.since) * R.squat.grow) : 0; };
+const squatMul = (st, R, z) => (squatOn(st, z) ? R.squat.mul : 1);
+function squatEnd(st, z) { if (st.squat) delete st.squat[z]; }
+const squatForest = (st, z) => { let n = 0; for (let i = 0; i < MX * MY; i++) if (ZONE[i] === z && st.terr[i] === 'forest') n++; return n; };
+const squatBlds = (st, z) => st.blds.filter((b) => b.s !== 'plan' && !['road', 'road2', 'bridge', 'clear'].includes(b.t) && (() => { const [cx, cy] = bCenter(b); return zoneAt(Math.floor(cx), Math.floor(cy)) === z; })()).length;
+function squatFound(st, R, z, push, why) {
+  const q = squatOf(st, z); if (!q || q.since != null) return;
+  const S = R.squat; q.since = st.stats.months;
+  st.clocks.upland = clamp(st.clocks.upland + S.found, 0, 100); st.clocks.vis = clamp(st.clocks.vis + S.foundVis, 0, 150); st.clocks.visPeak = Math.max(st.clocks.visPeak || 0, st.clocks.vis);
+  push('evt_squat', `山上的人發現${ZONE_NAME[z]}${why || '有人在開墾'}。`);
+}
+function squatMonth(st, R, note) {
+  const S = R.squat;
+  for (const z of [2, 3]) {
+    if (!squatOf(st, z)) continue;
+    if (!squatOn(st, z)) {   // 看得到的變化：林子少了、房子多了
+      const q = squatOf(st, z); if (q.forest0 == null) q.forest0 = squatForest(st, z); if (q.b0 == null) q.b0 = 0;
+      const cut = q.forest0 - squatForest(st, z), nb = squatBlds(st, z) - q.b0;
+      if (cut >= S.trees) squatFound(st, R, z, note, `的林子少了 ${cut} 格`); else if (nb >= S.blds) squatFound(st, R, z, note, `多了 ${nb} 棟房子`);
+    }
+    const k = squatK(st, R, z); if (!k) continue;
+    st.clocks.upland = clamp(st.clocks.upland + S.upland * k, 0, 100); st.clocks.vis = clamp(st.clocks.vis + S.vis * k, 0, 150); st.clocks.visPeak = Math.max(st.clocks.visPeak || 0, st.clocks.vis);
+  }
+}
+const squatRaidK = (st, R) => Math.max(0, squatK(st, R, 2), squatK(st, R, 3));
+const fixNeed = (st, R, z) => { const q = squatOf(st, z); return q ? Math.max(0, (z === 3 ? R.gift.landGift2 : R.gift.landGift1) * R.squat.feastMul - (q.paid || 0)) : 0; };
 const TERR_NAME = { forest: '平地樹林', grass: '草地', shingle: '沙礫灘', stream: '溪', sandbar: '出海口沙洲', beach: '海灘', sea: '海', hill: '陡丘山腳', road: '往 Lamo 的路', plank: '木板路' };
 const ROADISH = new Set(['road', 'plank']);
 // 道路外觀（參考 Kingdoms and Castles、Timberborn：整格寬、比草地淺一階、無描邊；木板路照低多邊形木橋：粗木板橫鋪、兩側深色邊樑）
@@ -1495,7 +1551,7 @@ const BDEF = {
   teahouse: { name: '茶館', w: 2, h: 2, on: ['grass'], leis: true, need: 'f_tea', era: 2, desc: '有簷廊、有茶桌的茶館，坐得下十幾個人；有糖配茶，比茶寮更開心，也吃得比較多糖' },
   teahut: { name: '茶寮', w: 1, h: 1, on: ['grass'], leis: true, need: 'f_tea', desc: '有茶園才泡得出茶。坐著喝茶說話；有糖配茶更開心' },
   hammock: { name: '吊床林', w: 1, h: 1, on: ['forest'], leis: true, cult: 'lin1', keepTrees: true, desc: '在樹間掛藤編的吊床，不砍樹；可以睡兩個人' },
-  treehouse: { name: '樹屋', w: 1, h: 1, on: ['forest'], cult: 'lin1', keepTrees: true, desc: '搭在大樹上的屋子，不砍樹；睡三個人' },
+  treehouse: { name: '樹屋', w: 1, h: 1, on: ['forest'], cult: 'lin1', era: 2, keepTrees: true, desc: '搭在大樹上的屋子，不砍樹；睡三個人' },
   bath: { name: '戲水灘', w: 1, h: 1, on: ['beach', 'shingle', 'sandbar'], leis: true, summer: true, desc: '夏天下水；冬天浪大沒人來' },
   garden: { name: '菜園', w: 2, h: 1, on: ['grass'], job: 'garden', tend: true, crop: 'food', desc: '收成快，冬季減半。要派一個照料人，每隔幾天去一次' },
   lumber: { name: '伐木寮', w: 1, h: 1, on: ['forest'], job: 'wood', desc: '派人常駐伐木採藤。砍下來的林子一格格變成草地（會惹惱山上的人）；周邊林子越少產量越低，砍光了就沒有產出' },
@@ -1508,7 +1564,7 @@ const BDEF = {
   pen_chick: { name: '雞舍', w: 2, h: 2, on: ['grass'], job: 'farm', tend: true, stock: 'chicken', era: 2, desc: '養雞、收蛋；每天要去，冬天不減產；吃文化作物；照料的人逸樂下降' },
   pen_pig: { name: '豬圈', w: 2, h: 2, on: ['grass'], job: 'farm', tend: true, stock: 'pig', era: 2, desc: '養豬；每天要去，冬天不減產；吃文化作物；照料的人逸樂下降' },
   euca: { name: '尤加利林', w: 2, h: 2, on: ['grass'], flag: 'euca', job: 'euca', desc: '長得很快的外來樹，長成後派一人採伐，砍了會再長；旁邊的田收成變差，颱風時可能倒' },
-  sugarw: { name: '蔗廍', w: 2, h: 2, on: ['grass'], job: 'proc', proc: 'sugar', perField: 'f_cane', desc: '榨甘蔗、熬糖（經濟作物 2 → 糖 1）。只在冬天的榨季（12–3 月）開工，要很多人手；糖可以給茶寮配茶' },
+  sugarw: { name: '蔗廍', w: 2, h: 2, on: ['grass'], job: 'proc', proc: 'sugar', perField: 'f_cane', desc: '榨甘蔗、熬糖（經濟作物 2 → 糖 1）。只在冬天的榨季（10–3 月）開工，要很多人手；糖可以給茶寮配茶' },
   tobw: { name: '菸草工坊', w: 2, h: 1, on: ['grass'], job: 'proc', proc: 'smoke', perField: 'f_tobacco', desc: '把收成加工成菸（文化作物 1＋經濟作物 1 → 菸 1）' },
   hempw: { name: '大麻工坊', w: 2, h: 1, on: ['grass'], job: 'proc', proc: 'hemp', perField: 'f_hemp', era: 2, desc: '把收成加工成大麻（文化作物 1＋經濟作物 2 → 大麻 1）' },
   smoke: { name: '煙寮', w: 1, h: 1, on: ['grass'], leis: true, need: 'f_tobacco', desc: '坐著抽菸說話；沒菸效果減半' },
@@ -1524,7 +1580,7 @@ const BDEF = {
   dock2: { name: '擴建船塢', w: 1, h: 1, upgradeOf: 'dock', desc: '這艘船的載重再提高' },
   dock3: { name: '大船塢', w: 1, h: 1, upgradeOf: 'dock2', desc: '這艘船的載重再提高，海上失事機率減半' },
   horn: { name: '荷恩宅', w: 1, h: 1, on: ['grass'], unique: true, fixed: true, desc: '詹姆斯·荷恩的住處' },
-  bridge: { name: '竹橋', w: 1, h: 1, on: ['stream'], desc: '跨過溪，兩岸都要是能建設的地' },
+  bridge: { name: '竹橋', w: 1, h: 1, on: ['stream'], desc: '跨過溪。對岸還沒有合約也能蓋，那就是偷開地' },
   road: { name: '道路', w: 1, h: 1, on: ['grass', 'beach', 'shingle'], desc: '鋪一格路。連續點擊可以一路鋪下去；目前只是讓聚落好看、好認路' },
   road2: { name: '木板路', w: 1, h: 1, on: ['grass', 'beach', 'shingle', 'road'], desc: '在路面橫鋪木板，比土路平整。可以直接鋪在土路上，連續點擊可以一路鋪下去' },
   clear: { name: '清林', w: 1, h: 1, on: ['forest'], desc: '把森林清成草地，產出材料，會惹惱山上的人' },
@@ -1622,7 +1678,7 @@ const DAV_C = [
 ];
 const INO_C = [['ino_1', '同治七年', '自蘇澳搭中國帆船出發，登陸大南澳海岸'], ['ino_2', '', '築堡、設隘、開墾，並抽籐採料'], ['ino_3', '', '夜襲，荷恩腳部中槍']];
 const TL_C = [['tl_1868a', '1868-04 或 05', '美利士雇用荷恩，裝備大南澳遠征隊', '衝突'], ['tl_1869h', '1869-10', '船難，荷恩溺斃', '衝突']];
-const EVENTS = [['evt_seize', '媽振館來收利息'], ['evt_visit', '外地人來訪'], ['evt_debt2', '媽振館的債'], ['evt_rent', '地租'], ['evt_wine', '送酒上山'], ['evt_open', '過溪開地'], ['evt_landing', '登陸 Talamo'], ['evt_winter', '入冬封海'], ['evt_spring', '海路重開'], ['evt_typhoon', '颱風'], ['evt_typhoon_warn', '颱風將至'], ['evt_raid', '夜襲'], ['evt_famine', '缺糧'], ['evt_qing_warn', '清軍將至'], ['evt_qing', '清軍來犯'], ['evt_feast', '宴會'], ['evt_debt', '洋行債務'], ['evt_epidemic', '疫病'], ['evt_shiplost', '船隻失事'], ['evt_born', '新塔拉摩人'], ['evt_perform', '演出傳說'], ['evt_song', '新歌'], ['evt_porter', '越嶺遇險'], ['evt_outpost', '外派遇險'], ['evt_recruit', '蘇澳灣招募'], ['evt_hostile', '在蘇澳灣遇阻'], ['evt_desert', '有人離開'], ['evt_cleared', '清出一塊林地'], ['evt_horn', '荷恩身亡'], ['evt_scout', '日本人在蘇澳上岸'], ['evt_panic', '媽振館來報信'], ['evt_atwook', '艾特伍克身亡'], ['evt_inquiry', '可見度：門檻一'], ['evt_report', '可見度：門檻二'], ['evt_consul', '可見度：門檻三']];
+const EVENTS = [['evt_seize', '媽振館來收利息'], ['evt_visit', '外地人來訪'], ['evt_debt2', '媽振館的債'], ['evt_rent', '地租'], ['evt_wine', '送酒上山'], ['evt_open', '過溪開地'], ['evt_landing', '登陸 Talamo'], ['evt_winter', '入冬封海'], ['evt_spring', '海路重開'], ['evt_typhoon', '颱風'], ['evt_typhoon_warn', '颱風將至'], ['evt_raid', '夜襲'], ['evt_famine', '缺糧'], ['evt_qing_warn', '清軍將至'], ['evt_qing', '清軍來犯'], ['evt_feast', '宴會'], ['evt_gift', '山上的回禮'], ['evt_squat', '沒有合約的地'], ['evt_debt', '洋行債務'], ['evt_epidemic', '疫病'], ['evt_shiplost', '船隻失事'], ['evt_born', '新塔拉摩人'], ['evt_perform', '演出傳說'], ['evt_song', '新歌'], ['evt_porter', '越嶺遇險'], ['evt_outpost', '外派遇險'], ['evt_recruit', '蘇澳灣招募'], ['evt_hostile', '在蘇澳灣遇阻'], ['evt_desert', '有人離開'], ['evt_cleared', '清出一塊林地'], ['evt_horn', '荷恩身亡'], ['evt_scout', '日本人在蘇澳上岸'], ['evt_panic', '媽振館來報信'], ['evt_atwook', '艾特伍克身亡'], ['evt_inquiry', '可見度：門檻一'], ['evt_report', '可見度：門檻二'], ['evt_consul', '可見度：門檻三']];
 const ENDINGS = [['end_wiped', '結局：覆滅'], ['end_evicted', '結局：撤離'], ['end_survived', '結局：存續'], ['end_culture', '結局：文化勝利'], ['end_military', '結局：軍事存續'], ['end_burned', '結局：塔拉摩被燒'], ['end_economic', '結局：經濟偏路'], ['end_buyout', '結局：會社成立'], ['end_refuse', '結局：不成立會社'], ['end_1908', '結局：1908']];
 const BLANK = { title: '', alt: '', date: '', trigger: '', body: '', source: '', status: '', image: '' };
 const BASE_CARDS = (() => {
@@ -1650,7 +1706,7 @@ const TPM = 30;   // 每月幾格（一格＝一天）
 const isWinter = (R, m) => R.season.winterMonths.includes(m);
 const seaOpen = (R, m) => !R.season.seaClosedMonths.includes(m);
 const mult = (R, s) => R.skill.base + s * R.skill.per;
-function logLine(st, text, card) { st.log.push({ t: ym(st.y, st.m), text, card: card || '' }); if (st.log.length > 600) st.log.shift(); }
+function logLine(st, text, card, quiet) { st.log.push({ t: ym(st.y, st.m), text, card: card || '', ...(quiet ? { q: 1 } : {}) }); if (st.log.length > 600) st.log.shift(); }
 
 const STAT_RANGE = {
   kav: { yong: [3, 7], le: [4, 8], shan: [4, 8], hai: [4, 8] },
@@ -1883,6 +1939,20 @@ const workersIn = (st, id) => st.people.filter((p) => p.job && p.job.kind === 'r
 const resting = (st, p) => (p.rest || 0) > st.stats.months;   // 剛不幹的人：純休息，誰都不能派（去蘇澳灣不在此限）
 const idlePeople = (st) => st.people.filter((p) => !p.job && canWork(p) && !resting(st, p));
 const freePeople = (st) => st.people.filter((p) => !p.job && canWork(p));   // 去蘇澳灣：休息中的人也可以去
+// 出海可以抽的人：閒人，加上一般崗位上的人（含守夜、一般工地）。不抽：優先施工／優先清林的工地、藝術工坊正在做作品的、排演中的、醫者、夢語者、酒保與樂手；不在據點的也不算
+function sailOK(st, p) {
+  if (!canWork(p)) return false;
+  if (!p.job) return true;
+  const k = p.job.kind, b = bldById(st, p.job.id);
+  if (k === 'build') return !(b && b.prio);
+  if (k !== 'bld') return false;
+  if (!b) return true;
+  const j = bldJob(st, b);
+  if (j === 'doctor' || j === 'seer' || j === 'bar') return false;
+  if (b.t === 'workshop' && b.art) return false;
+  return true;
+}
+const sailPool = (st, sk) => st.people.filter((p) => sailOK(st, p)).sort((a, b) => (a.job ? 1 : 0) - (b.job ? 1 : 0) || b.s[sk] - a.s[sk]);   // 先閒人，再照能力高低
 // 林地比例：三塊地（不含海、溪、灘、陡丘）裡還是林子的比例
 function forestShare(st) {
   let f = 0, n = 0;
@@ -1952,8 +2022,7 @@ function canPlace(st, type, x, y, skip, rot) {
   if (!skip) { const w = capWhy(st, type); if (w) return w; }
   if (type === 'dock' && !skip) { const w = dockFullWhy(st); if (w) return w; }
   if (d.nearStream && !nearTerr(st, x, y, W, H, 'stream', d.nearStream)) return `${d.name}要蓋在溪的 ${d.nearStream} 格內`;
-  if (type === 'bridge' && !(st.rights || {})[2]) return '還不能蓋竹橋';
-  if (type === 'bridge' && !bridgeNear(st, x, y)) return '兩岸都要是能建設的地';
+  if (type === 'bridge' && !bridgeNear(st, x, y) && !squatTarget(st, x, y)) return '一岸要是能建設的地，另一岸是同一塊地或緊鄰的下一塊地';
   if (type === 'treehouse' && !skip) { const t = hostTree(st, x, y); if (!t || t.s < (R.buildings.treehouse.minTree || 1.1)) return '這格沒有夠大的樹'; }
   return '';
 }
@@ -2048,6 +2117,7 @@ function buildStep(st, R, ev) {
     if (b.ship) { const sh = st.ships.find((q) => q.id === b.ship); if (sh) sh.made = 1; }
     if (R.buildings[b.t] && R.buildings[b.t].grow > 0) { b.s = 'grow'; b.left = R.buildings[b.t].grow; b.gd = b.left * TPM; }   // gd：開墾剩幾天
     else b.s = 'ok';
+    if (b.t === 'bridge' && b.squat && !st.zones[b.squat]) { const z = b.squat; st.zones[z] = 1; (st.squat = st.squat || {})[z] = { open: st.stats.months, since: null, paid: 0, forest0: squatForest(st, z), b0: squatBlds(st, z) }; st.terrBox = null; ev.push({ card: 'evt_squat', text: `竹橋搭好了，可以過溪到${ZONE_NAME[z]}。` }); }
     logLine(st, `${bldTitle(st, b)}${moved ? (b.s === 'grow' ? '搬好了，重新開墾' : '搬好了') : b.s === 'grow' ? '蓋好，開始開墾' : '完工'}。`);
   }
 }
@@ -2234,11 +2304,97 @@ function feastPower(st, R) {
 const feastAlc = (st, R) => Object.entries(R.alc).filter(([k]) => (st.res['a_' + k] || 0) >= R.feast.alc).sort((a, b) => b[1].power - a[1].power)[0] || null;
 function feastWhy(st, R) {
   if (!hallOf(st)) return '要先有會所';
-  const left = (st.flags.feastAt || -99) + R.feast.cooldown - st.stats.months;
+  const left = (st.flags.feastAt ?? -99) + R.feast.cooldown - st.stats.months;
   if (left > 0) return `${left} 個月後才能再辦`;
   if (st.res.food < R.feast.food) return `糧不夠（要 ${R.feast.food}）`;
   if (!feastAlc(st, R) && (st.res.ccrop || 0) < R.feast.ccrop) return `酒或文化作物不夠（酒 ${R.feast.alc} 或文化作物 ${R.feast.ccrop}）`;
   return '';
+}
+// 山上往來：不是合約。宴會時請山上的人來、送禮；山上回禮；欠著也可以，只是欠太久難堪
+const CHIEFS = ['Piran', 'Salilang', 'Baloo', 'Rauai'];
+const giftOf = (st) => st.gift || (st.gift = { bal: 0, n: 0 });   // bal > 0：山上還沒回禮；bal < 0：塔拉摩欠山上
+const uplandCalm = (st, R) => st.clocks.upland < R.raid.from;
+const bash = (stock, pct, lo, hi) => Math.min(Math.max(0, stock), clamp(stock * pct, lo, Math.max(lo, hi)));   // 跨聚落的大宴會：照比例吃喝，落在 lo～hi 之間；庫存不到 lo 就吃光喝光
+// 舊路線（自己付）的地租、送酒：請山上的人的宴會可以一次清償一年。單位＝酒；地租照 wineSilver 折
+function rentDue(st, R) {
+  const W = st.wine, T = st.rent, ws = R.gift.wineSilver || 3, mo = st.stats.months;
+  if (!W && !T) return { base: 0, owed: 0, need: 0, name: '' };
+  const owed = (W ? W.owe || 0 : 0) + (T ? (T.owe || 0) / ws : 0);
+  const base = (st.feastRentTo || 0) > mo ? 0 : (W ? W.per * 12 / W.every : 0) + (T ? T.per * 12 / T.every / ws : 0);   // 這一年已經用宴會清償過就不再算
+  return { base, owed, need: base + owed, name: [T ? '地租' : '', W ? '送酒' : ''].filter(Boolean).join('與') };
+}
+function giftPlan(st, R, after) {   // 請山上的人：這場另外要喝掉、吃掉多少（after＝宴會本身的酒和糧已經扣掉了）
+  const GF = R.gift, fp = Math.max(1, GF.foodPer), wS = Math.max(0, alcStock(st, Object.keys(R.alc)) - (after || !feastAlc(st, R) ? 0 : R.feast.alc)), fS = Math.max(0, (st.res.food || 0) - (after ? 0 : R.feast.food));
+  const food = bash(fS, GF.foodPct, GF.foodLo, GF.foodHi), rd = rentDue(st, R);
+  const wine = bash(wS, GF.winePct, Math.max(GF.wineLo, rd.need - food / fp), GF.wineHi);   // 有年租要繳：至少喝到能清償一年
+  const value = wine + food / fp;
+  return { wine, food, value, rd, clears: rd.need > 0.05 && value >= rd.need - 1e-6 };
+}
+function giftAtFeast(st, R) {   // 已經確定請了、山上的人也來了
+  const G = giftOf(st), GF = R.gift, ks = Object.keys(R.alc), mo = st.stats.months, ws = GF.wineSilver || 3;
+  if (!G.chief) G.chief = CHIEFS[Math.floor(rnd(st) * CHIEFS.length)];
+  const pl = giftPlan(st, R, true), w0 = alcStock(st, ks), { wine, food, rd } = pl;
+  if (w0 > 0) for (const k of ks) st.res['a_' + k] = (st.res['a_' + k] || 0) * (1 - wine / w0);   // 每種酒照庫存比例喝
+  st.res.food -= food;
+  let paid = 0, rentTxt = '';
+  if (rd.need > 0.05) {
+    const W = st.wine, T = st.rent;
+    if (pl.clears) {   // 超過年租額：這一年的地租、送酒（連同欠的）都算清償
+      paid = rd.need; if (W) W.owe = 0; if (T) T.owe = 0;
+      if (rd.base > 0) { st.feastRentTo = mo + 12; if (W) W.nextAt = Math.max(W.nextAt, mo + 12); if (T) T.nextAt = Math.max(T.nextAt, mo + 12); }
+      rentTxt = rd.base > 0 ? `，其中 ${fmt(paid, 1)} 抵了一年的${rd.name}` : `，其中 ${fmt(paid, 1)} 抵了欠的${rd.name}`;
+    } else {   // 不夠：先抵欠的，其餘算禮
+      let v = pl.value; const pw = W ? Math.min(v, W.owe || 0) : 0; if (W) W.owe -= pw; v -= pw;
+      const pt = T ? Math.min(v, (T.owe || 0) / ws) : 0; if (T) T.owe -= pt * ws; paid = pw + pt;
+      rentTxt = `，不夠清償一年的${rd.name}${paid > 0.05 ? `，先抵了欠的 ${fmt(paid, 1)}` : ''}`;
+    }
+  }
+  const owed = Math.max(0, -G.bal), given = Math.max(0, pl.value - paid);
+  G.bal += given; G.given = (G.given || 0) + given;
+  if (owed > 0.5 && G.bal >= -0.5) G.n++;
+  if (G.bal > 0.5 && G.backAt == null) G.backAt = mo + GF.back;
+  const what = [wine > 0.05 ? `酒 ${fmt(wine, 1)}` : '', food >= 0.5 ? `糧 ${fmt(food)}` : ''].filter(Boolean).join('、');
+  return `${G.chief} 帶著山上的人來了，${what ? `大家喝掉、吃掉了${what}` : '可是塔拉摩沒什麼能端出來的'}${rentTxt}${owed > 0.5 ? (G.bal >= -0.5 ? '，欠山上的禮還清了' : `，還欠山上 ${fmt(-G.bal, 1)}`) : ''}。`;
+}
+// 補救宴會：不看內陸緊張，請頭目來談沒有合約的地；喝掉、吃掉的先抵補救禮（landGift × squat.feastMul），可以分幾場補，超出的算一般的禮
+function fixPlan(st, R, z, after) {
+  const GF = R.gift, fp = Math.max(1, GF.foodPer), need = fixNeed(st, R, z), wS = Math.max(0, alcStock(st, Object.keys(R.alc)) - (after || !feastAlc(st, R) ? 0 : R.feast.alc)), fS = Math.max(0, (st.res.food || 0) - (after ? 0 : R.feast.food));
+  const food = bash(fS, GF.foodPct, GF.foodLo, GF.foodHi), wine = bash(wS, GF.winePct, Math.max(GF.wineLo, need - food / fp), Math.max(GF.wineHi, need));
+  const value = wine + food / fp; return { wine, food, value, need, clears: value >= need - 1e-6 };
+}
+function fixAtFeast(st, R, z) {
+  const G = giftOf(st), GF = R.gift, ks = Object.keys(R.alc), q = squatOf(st, z), zn = ZONE_NAME[z];
+  if (!G.chief) G.chief = CHIEFS[Math.floor(rnd(st) * CHIEFS.length)];
+  const pl = fixPlan(st, R, z, true), w0 = alcStock(st, ks);
+  if (w0 > 0) for (const k of ks) st.res['a_' + k] = (st.res['a_' + k] || 0) * (1 - pl.wine / w0);
+  st.res.food -= pl.food;
+  const what = [pl.wine > 0.05 ? `酒 ${fmt(pl.wine, 1)}` : '', pl.food >= 0.5 ? `糧 ${fmt(pl.food)}` : ''].filter(Boolean).join('、');
+  if (pl.clears) {
+    const extra = pl.value - pl.need; st.rights[z] = 1; (st.noDeed = st.noDeed || {})[z] = 1; squatEnd(st, z);
+    if (extra > 0.05) { G.bal += extra; G.given = (G.given || 0) + extra; if (G.bal > 0.5 && G.backAt == null) G.backAt = st.stats.months + GF.back; }
+    return `${G.chief} 帶著山上的人來談${zn}的事，大家喝掉、吃掉了${what}。禮補足了，${zn}算是頭目讓出來的地（沒有成文契約）。`;
+  }
+  q.paid = (q.paid || 0) + pl.value;
+  return `${G.chief} 帶著山上的人來談${zn}的事，大家喝掉、吃掉了${what}。禮還差 ${fmt(fixNeed(st, R, z), 1)}。`;
+}
+function giftMonth(st, R, note) {
+  const G = st.gift, GF = R.gift; if (!G) return;
+  const mo = st.stats.months, calm = uplandCalm(st, R);
+  if (G.bal > 0.5 && G.backAt != null && mo >= G.backAt && calm) {   // 山上回禮：比收到的多一點，於是又換塔拉摩欠
+    const v = G.bal * GF.backMul, f = v * GF.backMillet, r = v * GF.backRattan;
+    st.res.a_millet = (st.res.a_millet || 0) + f; st.res.rattan = (st.res.rattan || 0) + r; G.bal -= v; G.n++; G.backAt = null; G.got = (G.got || 0) + v;
+    note('evt_gift', `${G.chief} 派人從山上送來回禮：${[f >= 0.05 ? `小米酒 ${fmt(f, 1)}` : '', r >= 0.05 ? `藤 ${fmt(r, 1)}` : ''].filter(Boolean).join('、')}。`);
+  }
+  if (G.bal <= 0.5) G.backAt = null;
+  if (G.bal < -0.5) {
+    if (G.oweFrom == null) G.oweFrom = mo;
+    if (mo - G.oweFrom >= GF.lapse) { st.clocks.upland = clamp(st.clocks.upland + GF.shame, 0, 100); if (!G.lapseSaid) { G.lapseSaid = 1; note('evt_gift', `欠山上的禮已經 ${mo - G.oweFrom} 個月沒還，內陸緊張開始上升。`); } }
+  } else { G.oweFrom = null; G.lapseSaid = 0; }
+  if (!st.pendingChief && !st.pendingLand && !st.pendingLand2 && !st.flags.land2Due && calm && G.chief && G.bal > -0.5 && mo >= (G.nextVisit || 0) && (st.lastRaid == null || mo - st.lastRaid >= GF.clean)) {   // 頭目來訪
+    if (!st.rights[2] && !st.zones[2] && G.n >= GF.land1) st.pendingChief = 2;
+    else if (st.rights[2] && !st.rights[3] && !st.zones[3] && G.n >= GF.land2) st.pendingChief = 3;
+    if (st.pendingChief) logLine(st, `${G.chief} 帶著幾個人從山上下來。`);
+  }
 }
 // 會所：不是工作。閒置的人自動聚到會所（樂高的先，最多 seats 人），仍算閒置、照樣採集。
 const HALLS = ['hall', 'hall2', 'hall3'];
@@ -2523,7 +2679,7 @@ function laborHours(st, R) {
 }
 const LAB_KEYS = ['surv', 'mat', 'guard', 'craft'];
 const LAB_NAME = { surv: '覓食', mat: '營造', guard: '守備', craft: '文作', free: '閒暇' };
-// 畫面上的工時：換成現代「一個月 22 個工作日」的說法（每天平均 × 30／22），讓人有上班一天幾小時的實感；模擬與逸樂照實際每天平均算
+// 畫面上的工時：換成「一個月 26 個工作日」的說法（每天平均 × 30／26），讓人有上班一天幾小時的實感；模擬與逸樂照實際每天平均算
 const WD = (R) => 30 / (R.hours.workdays || 30);
 function labShow(st, R) { const L = labNow(st, R), o = {}, k = WD(R); for (const key of [...LAB_KEYS, 'work', 'live']) o[key] = (L[key] || 0) * k; o.free = Math.max(0, R.hours.day - o.work); return o; }
 const goalShow = (R) => Math.round(R.hours.goal * WD(R) * 10) / 10;
@@ -2558,10 +2714,11 @@ function nightRaid(st, R, note) {
   let p = D.pLo + (D.pHi - D.pLo) * clamp((t - D.from) / Math.max(1, D.hiAt - D.from), 0, 1);
   p *= Math.max(0.1, 1 - posts.reduce((a, q) => a + mult(R, q.s.yong), 0) * R.regions.r_post.raidCut);
   p *= Math.max(0, 1 - cx(st, 'raidCut'));
+  p *= 1 + R.squat.raidK * squatRaidK(st, R);   // 偷開地：越拖越常來
   const home = homePeople(st); if (rnd(st) >= p || !home.length) return;
-  st.stats.raids++; (st.raidAt = st.raidAt || []).push(st.stats.months || 0);   // 記下哪個月被夜襲得手（算恐懼）
+  st.stats.raids++; st.lastRaid = st.stats.months || 0; (st.raidAt = st.raidAt || []).push(st.stats.months || 0);   // 記下哪個月被夜襲得手（算恐懼）
   let targets = st.blds.filter((b) => (b.s === 'ok' || b.s === 'grow') && !['clear', 'road', 'road2', 'bridge'].includes(b.t) && !BDEF[b.t].fixed && famOf(b.t) !== 'camp');
-  const area = (b) => bw(b) * bh(b), expo = (b) => (1 + Math.max(0, FORT_AT[0] - b.x) / 6) * area(b);   // 越西、越大越容易被找上
+  const area = (b) => bw(b) * bh(b), expo = (b) => (1 + Math.max(0, FORT_AT[0] - b.x) / 6) * area(b) * ((() => { const [cx, cy] = bCenter(b), z = zoneAt(Math.floor(cx), Math.floor(cy)); return squatOn(st, z) ? R.squat.aim : 1; })());   // 越西、越大越容易被找上
   const tot = targets.reduce((a, b) => a + expo(b), 0); let x = rnd(st) * tot, tb = targets[0] || fortOf(st);
   for (const b of targets) { x -= expo(b); if (x <= 0) { tb = b; break; } }
   const [tcx, tcy] = tb ? bCenter(tb) : FORT_AT; let nb = 0; for (const [at, v] of D.burn) if (t >= at) nb = v;
@@ -2754,6 +2911,11 @@ function subTick(st, R) {
   st._nameHold = [];
   for (const p of st.people) if (p.job && p.job.kind === 'tend') p.job = null;   // 舊存檔
   careDay(st, R); chopDay(st, R); artDay(st, R);
+  if (st.qingRelAt != null && (st.stats.months || 0) * TPM + (st.sub || 0) >= st.qingRelAt) {   // 清軍走了：多出來的守備人撤回（留下內陸緊張要的那幾個，留能力高的）
+    delete st.qingRelAt; const need = watchNeed(st, R), gs = guardsOf(st).sort((a, b) => a.s.yong - b.s.yong), n = Math.max(0, gs.length - need);
+    for (const p of gs.slice(0, n)) { p.job = null; delete p.ret; }
+    if (n) logLine(st, `清軍走了十天，${n} 個守備的人回去做自己的事。`);
+  }
   enforceWatch(st, R);
   if (st.auto) selfOrganize(st, R);
   assignBuilders(st, R);
@@ -2789,7 +2951,7 @@ function subTick(st, R) {
     if (!owing) delete st.rent.since; else if (st.rent.since == null) st.rent.since = st.stats.months;
     if (owing && st.stats.months - st.rent.since >= F.after && st.sub % F.every === 0) {
       const tg = st.blds.filter((b) => !['plan', 'dmg'].includes(b.s) && !['clear', 'road', 'road2', 'bridge'].includes(b.t) && (() => { const [cx, cy] = bCenter(b); return zoneAt(Math.floor(cx), Math.floor(cy)) === 3; })());
-      if (tg.length) { st.stats.raids++; const big = Math.max(...tg.map((q) => bw(q) * bh(q))), top = tg.filter((q) => bw(q) * bh(q) === big), b = top[Math.floor(rnd(st) * top.length)];   // 先挑佔地最大的
+      if (tg.length) { st.stats.raids++; st.lastRaid = st.stats.months; const big = Math.max(...tg.map((q) => bw(q) * bh(q))), top = tg.filter((q) => bw(q) * bh(q) === big), b = top[Math.floor(rnd(st) * top.length)];   // 先挑佔地最大的
         if (rnd(st) < F.hit) { b.pre = b.s; b.s = 'dmg'; b.rprog = 0; b.rpaid = 0; ev.push({ card: 'evt_raid', text: `夜裡山上的人來了，${BLD_NAME[b.t]}被砸毀，要派人修。欠頭目的地租和酒，已經拖了 ${st.stats.months - st.rent.since} 個月。` }); }
         else ev.push({ card: 'evt_raid', text: `夜裡有人在南溪以南的${BLD_NAME[b.t]}外頭轉了一圈，沒動手就走了。` }); }
     }
@@ -3022,6 +3184,8 @@ function monthEnd(st, R) {
     if (W.owe > 0.05) { st.clocks.upland = clamp(st.clocks.upland + R.lease.self.shortUpland, 0, 100); note('evt_wine', `這季該送 ${fmt(need, 1)} 單位酒上山，只送了 ${fmt(give, 1)}。欠下的記著，下季要補；內陸緊張 +${R.lease.self.shortUpland}。`); }
     else note('evt_wine', `這季照合約送了 ${fmt(give, 1)} 單位酒上山。`);
   }
+  squatMonth(st, R, note);   // 1d3. 偷開地：伐木就被發現，之後滾雪球
+  giftMonth(st, R, note);   // 1d2. 山上往來：回禮、欠禮、頭目來訪
   {   // 生產力紀錄：這個月可賣商品的產值
     const r = production(st, R, m), v = VAL_GOODS.reduce((a, [k]) => a + Math.max(0, r[k] || 0) * valPrice(R, k), 0);
     st.prodHist = (st.prodHist || []).concat(Math.round(v)).slice(-12);
@@ -3034,7 +3198,7 @@ function monthEnd(st, R) {
     else note('evt_rent', `今年照合約付了地租 ${fmt(give)} 銀。`);
   }
   { const L2 = R.lease2, h = st.prodHist || [];
-    if (st.rights[2] && !st.zones[3] && !st.pendingLand2 && !st.flags.land2Due && seaOpen(R, m) && !R.season.typhoonMonths.includes(m) && st.stats.months >= (st.flags.land2Next || 0) && ((h.length >= L2.hist && prodOf(st) >= L2.trigger) || builtLand(st, 2) >= L2.triggerLand)) st.flags.land2Due = 1;   // 當月 4 號來
+    if (st.rights[2] && !st.rights[3] && (!st.zones[3] || squatOf(st, 3)) && !st.pendingLand2 && !st.flags.land2Due && !st.pendingChief && seaOpen(R, m) && !R.season.typhoonMonths.includes(m) && st.stats.months >= (st.flags.land2Next || 0) && ((h.length >= L2.hist && prodOf(st) >= L2.trigger) || builtLand(st, 2) >= L2.triggerLand || squatOn(st, 3))) st.flags.land2Due = 1;   // 當月 4 號來
   }
   // 1e. 第一次開地：外地人來訪
   // 夏天、不是颱風季的每個月初都會來（4–6 月），除非這一年已經選了「明年再談」
@@ -3047,7 +3211,7 @@ function monthEnd(st, R) {
     }
   }
   if (st.rights[2] && !(st.flags.euca || st.pendingEuca) && seaOpen(R, m) && !R.season.typhoonMonths.includes(m) && st.stats.months >= (st.flags.eucaNext || 0) && forestLeft(st) <= R.euca.forestLeft) { st.pendingEuca = 1; logLine(st, '一艘掛著陌生旗子的船在出海口外下錨。'); }
-  if (!st.rights[2] && !st.zones[2] && seaOpen(R, m) && !R.season.typhoonMonths.includes(m) && st.stats.months >= (st.flags.land1Next || 0) && builtLand(st) >= R.lease.trigger) { st.pendingLand = 1; logLine(st, '有船在出海口外下錨，外地人來訪。'); }
+  if (!st.rights[2] && (!st.zones[2] || squatOf(st, 2)) && !st.pendingLand && !st.pendingChief && seaOpen(R, m) && !R.season.typhoonMonths.includes(m) && st.stats.months >= (st.flags.land1Next || 0) && (builtLand(st) >= R.lease.trigger || squatOn(st, 2))) { st.pendingLand = 1; logLine(st, '有船在出海口外下錨，外地人來訪。'); }
 
   // 2. 工程
   for (const b of st.blds) { if (b.s === 'grow' && b.gd == null && --b.left <= 0) { b.s = 'ok'; b.left = 0; if (tendB(b)) b.since = everyOf(R, b); } }
@@ -3176,6 +3340,7 @@ function monthEnd(st, R) {
   st.raidAt = (st.raidAt || []).filter((t) => t > (st.stats.months || 0) - (FE.months || 6));
   const Wf = st.watch || { need: 0, have: 0 }, shortF = Wf.need ? clamp(1 - Wf.have / Wf.need, 0, 1) : 0;
   const fear = st.raidAt.length >= (FE.n || 3) ? (FE.joy || 0) * shortF : 0;   // 半年內被得手太多次：全村恐懼；守夜的位子站滿就不怕（照缺額比例扣）
+  const backOut = !!(squatOf(st, 2) || squatOf(st, 3)), kavJ = (R.squat || {}).kavJoy || 0;   // 偷開地：橋通了、還沒補救，噶瑪蘭人覺得自己失信
   for (const p of st.people) {
     // 無聊：同一份專門的工（建築裡的崗位，守備除外）連著做
     const jk = p.job && p.job.kind === 'bld' ? (() => { const b = bldById(st, p.job.id); return b && bldJob(st, b) !== 'guard' ? b.t : null; })() : null;
@@ -3188,11 +3353,13 @@ function monthEnd(st, R) {
     if (p.health !== 'ok') parts.病傷 = -J.sick;
     if (hasHall) parts.會所 = J.hall ?? 2;
     if (fear >= 0.5) parts.恐懼 = -Math.round(fear);
+    if (backOut && kavJ && p.origin === 'kav') parts.失信 = -kavJ;
+    if (st.rodo && R.rodo.joy) parts['勞働！'] = -R.rodo.joy;   // 動員令：定額扣
     const target = clamp(Object.values(parts).reduce((x, y) => x + y, 0), 0, 100);
     p.jt = { target, parts }; p.morale = clamp(p.morale + (target - p.morale) * J.pull, 0, 100); if (target >= 100 && p.morale > 99) p.morale = 100;   // 目標頂到 100，就真的能到 100
     if (jk && (p.boreM || 0) > J.boreAfter && p.morale < avg0 - J.quitGap && !p.horn) quit.push(p);
   }
-  for (const p of quit) { const t = p.boreT; p.job = null; p.rest = st.stats.months + J.rest; p.noJob = { t, until: st.stats.months + J.rest + J.noReturn }; p.boreM = 0; p.boreT = null; logLine(st, `${pname(p)}在${BLD_NAME[t]}做膩了，不幹了，先休息一陣子。`); }
+  for (const p of quit) { const t = p.boreT; p.job = null; p.rest = st.stats.months + J.rest; p.noJob = { t, until: st.stats.months + J.rest + J.noReturn }; p.boreM = 0; p.boreT = null; logLine(st, `${pname(p)}在${BLD_NAME[t]}做膩了，不幹了，先休息一陣子。`, '', 1); }
   if (seaOpen(R, m)) {
     const gone = [];
     for (const p of st.people.slice()) if (!p.horn && atHome(p) && p.morale < R.morale.desertBelow && rnd(st) < R.morale.desert) { st.people.splice(st.people.indexOf(p), 1); gone.push(p); }
@@ -3217,6 +3384,7 @@ function monthEnd(st, R) {
     if (mi(Q.y, Q.m) <= now) {
       if (W.war) {
         st.flags.qingCame = 1;   // 清軍來過（駐在所的條件之一，另一個是第二次拓地）
+        st.qingRelAt = (st.stats.months || 0) * TPM + (st.sub || 0) + 10;   // 打完 10 天後，內陸緊張用不到的守備人自動回去
         if (W.village) {
         const atk0 = W.base + st.clocks.vis * R.qing.perVis + rnd(st) * R.qing.rand, LD = lamoDef(st, R).total, atk = Math.max(0, atk0 - LD * R.lamo.qingCut), D = milDefense(st, R);
         if (LD > 0.5) logLine(st, `清軍在⟨r_lamo⟩上岸，被那裡的武裝擋掉一部分：兵力 ${fmt(atk0)} → ${fmt(atk)}。`);
@@ -3374,6 +3542,7 @@ const Orders = {
     const lack = costLack(st, R, type); if (lack) return no(lack);
     payCost(st, R, type, 1);
     const b = { id: 'b' + (st.nextId++), t: type, x, y, s: 'plan', prog: 0 }; if (rot) b.rot = rot;
+    if (type === 'bridge' && !bridgeNear(st, x, y)) { const z = squatTarget(st, x, y); if (z) b.squat = z; }   // 通往沒有合約的地
     if (type === 'treehouse') b.trees = tileTrees(st, x, y).map((t) => ({ ...t, fx: t.fx - x, fy: t.fy - y }));   // 這格的樹（相對位置）：之後周圍清林，樹屋那格的樹也不會挪
     if (type === 'dock') {   // 沒有船塢的船先配；都有了就是一艘新船（開工後取名）
       let sh = st.ships.find((q) => !shipDock(st, q));
@@ -3527,8 +3696,10 @@ const Orders = {
     for (const p of ws) { p.job = null; delete p.ret; }
     return yes(`一鍵撤回：${ws.length} 人放下工作。`);
   },
-  feast(st, R) {
+  feast(st, R, { mtn, fix } = {}) {
     const why = feastWhy(st, R); if (why) return no(why);
+    if (fix && !squatOf(st, fix)) return no('那塊地不用補救');
+    if (mtn && !fix && !uplandCalm(st, R)) return no('內陸緊張，山上的人不會來');
     const F = R.feast, fp = feastPower(st, R), P = fp.power;
     st.res.food -= F.food; if (fp.al) st.res['a_' + fp.al[0]] -= F.alc; else st.res.ccrop -= F.ccrop; st.flags.feastAt = st.stats.months; st.feastBirth = st.stats.months + (F.birthMonths ?? 3); st.outLeft = R.birth.outMax;
     for (const p of st.people) if (atHome(p)) p.morale = clamp(p.morale + F.joy * P, 0, 100);
@@ -3539,6 +3710,7 @@ const Orders = {
     for (let i = 0; i < n; i++) { const a = pickArch(st); const np = makeArch(st, a); np.arrived = ym(st.y, st.m); st.people.push(np); st.stats.arrivals++; names.push(pname(np)); }
     const full = !freeBeds(st, R) && n === 0;
     st._feastNote = `宴會辦起來了（宴會力 ${fmt(P, 1)}${fp.al ? `，喝${fp.al[1].name}` : ''}${fp.horn ? '，荷恩在場' : ''}${fp.n ? `，會所裡 ${fp.n} 人奏樂` : ''}）：全體逸樂 +${Math.round(F.joy * P)}，文化點 +${fmt(F.culture * P, 1)}。` + (n ? `消息傳出去，${n} 人自己來入夥：${names.join('、')}。` : full ? '有人想來入夥，但沒有空床。' : '這次沒有新人來。');
+    if (fix) st._feastNote += fixAtFeast(st, R, fix); else if (mtn) st._feastNote += giftAtFeast(st, R);
     return yes(st._feastNote);
   },
   cultUnlock(st, R, { id }) {
@@ -3611,7 +3783,7 @@ const Orders = {
     const budget = Math.floor(o.budget || 0);
     if (budget < 0 || budget > st.res.silver) return no('銀不夠');
     const rec = st.people.find((p) => p.id === o.recruiter);
-    if (!rec || rec.job || !canWork(rec)) return no('要選一位閒置的人去蘇澳灣');
+    if (!rec || !sailOK(st, rec)) return no('要選一位能抽身的人帶隊去蘇澳灣');
     const crew = [rec], goods = sell.camphor + sell.rattan + sell.coal + sell.wood + sell.cash + sell.food + sell.a_sake + sell.a_whisky + sell.pearl + sell.sugar;
     const ship = route === 'sea' ? st.ships.find((q) => (o.ship ? q.id === o.ship : !shipWhy(st, q))) : null;
     if (route === 'sea') {
@@ -3621,8 +3793,8 @@ const Orders = {
     }
     if (route === 'land' && st.regions.r_lamo.state !== 'ok') return no('要先在 Lamo 建哨站，才有越嶺小路');
     const need = crewNeed(R, route, goods), sk = routeStat(route);   // 依貨量自動拉閒置、搭船看海、越嶺看山
-    const others = freePeople(st).filter((p) => p !== rec).sort((a, b) => b.s[sk] - a.s[sk]).slice(0, need - 1);
-    if (others.length < need - 1) return no(route === 'sea' ? `出海要 ${need} 人，閒置的人不夠` : `這些貨要 ${need} 人挑，閒置的人不夠`);
+    const others = sailPool(st, sk).filter((p) => p !== rec).slice(0, need - 1);   // 先閒人；不夠就從崗位上抽（崗位的空缺由自理補）
+    if (others.length < need - 1) return no(route === 'sea' ? `出海要 ${need} 人，能抽身的人不夠` : `這些貨要 ${need} 人挑，能抽身的人不夠`);
     crew.push(...others);
     for (const k of Object.keys(sell)) st.res[k] -= sell[k];
     st.res.silver -= budget;
@@ -4519,6 +4691,7 @@ void main() {
     for (const m of [nearTrees, nearTrunks, farTrees]) if (m) { scene.remove(m); m.material.dispose(); m.geometry.dispose(); m.dispose(); }
     const L = LOOK[sk], cov = new Set();
     for (const b of st.blds) if (!BDEF[b.t].keepTrees) for (let j = b.y; j < b.y + bh(b); j++) for (let i = b.x; i < b.x + bw(b); i++) cov.add(i + ',' + j);
+    for (const b of st.blds) if (b.t === 'bridge') { const ax = (b.rot || 0) % 2; for (let d = -3; d <= 3; d++) for (let e = -1; e <= 1; e++) cov.add(ax ? (b.x + d) + ',' + (b.y + e) : (b.x + e) + ',' + (b.y + d)); }   // 竹橋橋面橫跨兩岸：橋頭那幾格不長樹，不然對岸是林子（偷開的地）時橋會被樹蓋住
     const thTiles = new Map(st.blds.filter((b) => b.t === 'treehouse').map((b) => [b.x + ',' + b.y, b.trees || tileTrees(st, b.x, b.y).map((t) => ({ ...t, fx: t.fx - b.x, fy: t.fy - b.y }))]));
     const near = [], far = [], bBox = barrowBox(st);
     for (let y = EX.y0; y < EX.y1; y++) for (let x = EX.x0; x < EX.x1; x++) {
@@ -5566,6 +5739,7 @@ const Saves = {
 };
 // 舊存檔補齊：第 61 版地圖從 40 列加到 56 列、加了分區；之後又加了合約、媽振館的債、送酒
 function upgradeState(st) {
+  if (st.lastRaid == null && st.raidAt && st.raidAt.length) st.lastRaid = Math.max(...st.raidAt);   // 舊存檔：沒記最後一次夜襲，用恐懼的紀錄補
   if (st.flags && !st.flags.qingCame && st.y * 12 + st.m > R.qing.y * 12 + R.qing.m) st.flags.qingCame = 1;   // 舊存檔：v191 之前就過了 1869 年 11 月的，沒記到清軍來過
   if (st.barrow) { st.barrow.x = BARROW_AT.x; st.barrow.y = BARROW_AT.y; } if (st.stone) stoneAt(st);   // 舊存檔：長丘、石碑移到固定位置
   if (st.stats && (st.stats.cult || 0) < (st.res.culture || 0)) st.stats.cult = st.res.culture;   // 舊存檔：累計文化點晚加、也漏算演出和宴會，至少補到現有的文化點
@@ -5587,6 +5761,7 @@ function loadSave(k) {
   if (st.pendingLand) { ui.landSell = {}; queueModal({ kind: 'land' }); }
   if (st.pendingEuca) queueModal({ kind: 'euca' });
   if (st.pendingLand2) queueModal({ kind: 'land2' });
+  if (st.pendingChief) queueModal({ kind: 'chief' });
   if (st.pendingSave) queueModal({ kind: 'save' });
   if (st.pendingRoad != null) queueModal({ kind: 'road' });
   if (st.pendingBuy) queueModal({ kind: 'buyout' });
@@ -5624,7 +5799,7 @@ function placeName(id, preferAlt) {
 const resolveNames = (text) => String(text || '').replace(/⟨([\w-]+)⟩/g, (_, id) => placeName(id, ui.prefs.labelAlt));
 const badge = (s) => (s ? `<span class="badge ${STATUS_CLASS[s] || 's-none'}">${esc(s)}</span>` : '<span class="badge s-none">未標</span>');
 const POP = new Set(['evt_debt2', 'evt_wine', 'evt_qing_warn', 'evt_qing', 'evt_feast', 'evt_debt', 'evt_famine', 'evt_raid', 'evt_inquiry', 'evt_report', 'evt_consul']);
-const ALWAYS_POP = new Set(['evt_scout', 'evt_panic', 'evt_seize', 'evt_open', 'evt_shiplost', 'evt_horn', 'evt_atwook', 'evt_typhoon_warn', 'evt_typhoon']);
+const ALWAYS_POP = new Set(['evt_squat', 'evt_scout', 'evt_panic', 'evt_seize', 'evt_open', 'evt_shiplost', 'evt_horn', 'evt_atwook', 'evt_typhoon_warn', 'evt_typhoon']);
 let toastTimer = null;
 function toast(msg) { if (!msg) return; const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200); }
 function imgHTML(key, label) {
@@ -5677,6 +5852,180 @@ const TUT = [
 // 只在內容真的變了才重畫；手指／滑鼠按著的那塊先不換（不然遊戲在跑時，按下去到放開之間按鈕被換掉，點擊就丟了）
 const pendHTML = new Map();
 let ptrEl = null;
+// 逸樂小人（頂列逸樂格裡的桌寵）：照岩畫參考畫成實心、粗細不一、邊緣不齊的赭紅人形（參考：使用者給的岩畫圖；Google「cave art that depicts happiness／sadness」找到的北非岩畫與舞蹈岩畫）。
+// 只待在逸樂格裡：照全村平均逸樂換狀態，可以點、可以抓起來。動畫由 JS 逐格換，頂列重畫時小人本身不重建。
+// 姿勢：h 頭, n 頸, p 髖, c 背的彎曲點, a 兩臂[肘,手], l 兩腿[膝,腳], t 位移, 另有 load 背的東西、tool 工具、pipe 煙斗、smoke 煙、z 睡覺、bang 驚嘆號
+const PET_UP = { h: [12, 3.6], n: [12, 6.2], p: [12, 13.6] };
+const PET = {
+  suffer: { dur: 2.2, fr: [
+    { h: [17.4, 16.6], n: [15, 14.4], p: [8, 15.8], c: [11.6, 10.4], a: [[[16.2, 18.6], [18.6, 21.6]], [[13.8, 10.4], [11.8, 6.8]]], l: [[[6.4, 19.6], [3.4, 21.4]], [[9.4, 19.8], [8.6, 22.2]]] },
+    { h: [17.2, 17.4], n: [15, 14.8], p: [8, 15.8], c: [11.6, 11], a: [[[16.2, 18.8], [18.6, 21.6]], [[13.6, 11.4], [11.2, 9]]], l: [[[6.4, 19.6], [3.4, 21.4]], [[9.4, 19.8], [8.6, 22.2]]] }] },
+  depress: { dur: 3.2, fr: [
+    { h: [14.2, 8.2], n: [12.8, 7], p: [11.8, 14], c: [13.4, 10.2], a: [[[13.6, 10.8], [14, 14.6]], [[12.2, 10.8], [12.2, 14.6]]], l: [[[11.4, 18.4], [11, 22.8]], [[12.4, 18.4], [12.6, 22.8]]] },
+    { h: [14.3, 8.7], n: [12.8, 7.2], p: [11.8, 14], c: [13.5, 10.4], a: [[[13.6, 11], [14, 14.8]], [[12.2, 11], [12.2, 14.8]]], l: [[[11.4, 18.4], [11, 22.8]], [[12.4, 18.4], [12.6, 22.8]]] }] },
+  sad: { dur: 2.6, fr: [
+    { h: [13.4, 7.8], n: [11, 9.2], p: [7, 15.8], c: [8, 11.6], a: [[[15.4, 14.4], [14.4, 10]], [[10.4, 13.2], [13, 15.4]]], l: [[[15.6, 15.2], [16, 22.6]], [[14.4, 16.8], [13.4, 22.6]]] },
+    { h: [13.5, 8.3], n: [11, 9.5], p: [7, 15.8], c: [8, 11.9], a: [[[15.4, 14.4], [14.5, 10.4]], [[10.4, 13.4], [13, 15.5]]], l: [[[15.6, 15.2], [16, 22.6]], [[14.4, 16.8], [13.4, 22.6]]] }] },
+  carry: { dur: 1.6, fr: [   // 勞動：背東西走
+    { h: [15.4, 6.8], n: [13.8, 8.2], p: [10.6, 13.8], c: [12.8, 10.4], a: [[[15.2, 11.2], [13.6, 9.2]], [[14.4, 11.8], [15.8, 14.4]]], l: [[[12.2, 18.2], [14.4, 22.6]], [[9.4, 18.4], [7.8, 22.6]]], load: [10, 7.4, 3, 2.6] },
+    { h: [15.4, 6.5], n: [13.8, 7.9], p: [10.6, 13.5], c: [12.8, 10.1], a: [[[15.2, 10.9], [13.6, 8.9]], [[14.4, 11.5], [15.4, 14.2]]], l: [[[11.2, 18], [11.6, 22.6]], [[10.2, 18], [9.8, 22.6]]], load: [10, 7.1, 3, 2.6] },
+    { h: [15.4, 6.8], n: [13.8, 8.2], p: [10.6, 13.8], c: [12.8, 10.4], a: [[[15.2, 11.2], [13.6, 9.2]], [[14.4, 11.8], [15.8, 14.4]]], l: [[[9.6, 18.2], [8.2, 22.6]], [[12, 18.2], [14, 22.6]]], load: [10, 7.4, 3, 2.6] },
+    { h: [15.4, 6.5], n: [13.8, 7.9], p: [10.6, 13.5], c: [12.8, 10.1], a: [[[15.2, 10.9], [13.6, 8.9]], [[14.4, 11.5], [15.4, 14.2]]], l: [[[10.2, 18], [9.8, 22.6]], [[11.2, 18], [11.6, 22.6]]], load: [10, 7.1, 3, 2.6] }] },
+  hoe: { dur: 1.3, fr: [   // 勞動：鋤地
+    { h: [11, 3.8], n: [11.2, 6.4], p: [10.4, 13.8], a: [[[12.6, 4.6], [13.4, 2.2]], [[12, 5.2], [12.8, 2.8]]], l: [[[9, 18], [8, 22.8]], [[12.2, 18], [13.4, 22.8]]], tool: [[13.4, 2.2], [7.6, 0.6]], blade: [[7.6, 0.6], [6.8, 2.6]] },
+    { h: [13.8, 6], n: [12.4, 7.4], p: [10.4, 13.8], c: [11.6, 10], a: [[[14, 9.6], [16, 10.6]], [[13.4, 10.2], [15.6, 11.2]]], l: [[[9, 18], [8, 22.8]], [[12.2, 18], [13.4, 22.8]]], tool: [[16, 10.6], [12.4, 4.6]], blade: [[12.4, 4.6], [10.6, 4.4]] },
+    { h: [15.4, 8.4], n: [13.4, 9], p: [10.6, 14], c: [12.4, 10.8], a: [[[15, 12.4], [17, 15]], [[14.4, 12.8], [16.6, 15.4]]], l: [[[9, 18], [8, 22.8]], [[12.4, 18], [13.6, 22.8]]], tool: [[17, 15], [20, 22]], blade: [[20, 22], [22, 22.6]] }] },
+  smoke: { dur: 3.6, fr: [   // 閒適：盤腿坐著抽煙斗，背微駝，煙慢慢捲上去
+    { h: [12.8, 10.6], n: [11.4, 12.6], p: [9.4, 20], c: [8.8, 16.2], a: [[[13.8, 14.6], [13.8, 11.6]], [[12.6, 15.8], [14.8, 18.4]]], l: [[[16.4, 19.4], [12.6, 21.8]], [[15.2, 20.8], [11.2, 22]]], pipe: [13.6, 11.2, 16.2, 12.6], wisp: 'M16.6,11.4 C15.6,9.6 17.8,8.4 16.8,6.6 C15.9,5 17.6,3.8 17,2.2' },
+    { h: [12.8, 10.8], n: [11.4, 12.8], p: [9.4, 20], c: [8.8, 16.2], a: [[[13.8, 14.8], [13.8, 11.8]], [[12.6, 16], [14.8, 18.4]]], l: [[[16.4, 19.4], [12.6, 21.8]], [[15.2, 20.8], [11.2, 22]]], pipe: [13.6, 11.4, 16.2, 12.8], wisp: 'M16.6,11.6 C17.6,9.8 15.6,8.6 16.6,6.8 C17.5,5.2 15.8,4 16.4,2.4' },
+    { h: [12.8, 10.6], n: [11.4, 12.6], p: [9.4, 20], c: [8.8, 16.2], a: [[[13.8, 14.6], [13.8, 11.6]], [[12.6, 15.8], [14.8, 18.4]]], l: [[[16.4, 19.4], [12.6, 21.8]], [[15.2, 20.8], [11.2, 22]]], pipe: [13.6, 11.2, 16.2, 12.6], wisp: 'M16.6,11.4 C16.2,9.4 17.2,8.2 16.2,6.4 C15.2,4.6 17,3.6 16.2,1.8' }] },
+  gaze: { dur: 5, fr: [   // 閒適：坐著發呆，一膝立起、手臂搭在膝上，另一手撐在後面
+    { h: [11.2, 10.2], n: [10.4, 12.8], p: [9.4, 20], c: [8.4, 16.4], a: [[[13, 13.8], [15.6, 15.8]], [[8.2, 16.6], [6.4, 21.2]]], l: [[[14, 15.2], [15.4, 21.6]], [[14.2, 20.6], [18.4, 21.6]]] },
+    { h: [11.6, 10], n: [10.4, 12.8], p: [9.4, 20], c: [8.4, 16.4], a: [[[13, 13.8], [15.6, 15.8]], [[8.2, 16.6], [6.4, 21.2]]], l: [[[14, 15.2], [15.4, 21.6]], [[14.2, 20.6], [18.4, 21.6]]] },
+    { h: [11.4, 10.4], n: [10.4, 12.9], p: [9.4, 20], c: [8.4, 16.5], a: [[[13, 13.9], [15.6, 16]], [[8.2, 16.6], [6.4, 21.2]]], l: [[[14, 15.2], [15.4, 21.6]], [[14.2, 20.6], [18.4, 21.6]]] }] },
+  nap: { dur: 4.2, fr: [   // 閒適：坐著打盹，頭慢慢垂下去又點一下
+    { h: [13.2, 12.4], n: [11.6, 12.8], p: [9.4, 20], c: [8.8, 16.2], a: [[[12.4, 15.6], [13.6, 18.2]], [[11.2, 16], [13, 18.6]]], l: [[[16.4, 19.4], [12.6, 21.8]], [[15.2, 20.8], [11.2, 22]]], z: [14.6, 8.6] },
+    { h: [13.5, 13.1], n: [11.6, 13], p: [9.4, 20], c: [8.8, 16.2], a: [[[12.4, 15.8], [13.6, 18.3]], [[11.2, 16.2], [13, 18.7]]], l: [[[16.4, 19.4], [12.6, 21.8]], [[15.2, 20.8], [11.2, 22]]], z: [15.6, 6.4] },
+    { h: [13, 12], n: [11.6, 12.7], p: [9.4, 20], c: [8.8, 16.2], a: [[[12.4, 15.6], [13.6, 18.2]], [[11.2, 16], [13, 18.6]]], l: [[[16.4, 19.4], [12.6, 21.8]], [[15.2, 20.8], [11.2, 22]]] }] },
+  happy: { dur: 1, fr: [
+    { ...PET_UP, a: [[[9.6, 4.6], [8.2, 1.6]], [[14.4, 4.6], [15.8, 1.6]]], l: [[[9.8, 17.6], [9.2, 22.8]], [[14.2, 17.6], [14.8, 22.8]]] },
+    { h: [11.8, 3.6], n: [12, 6], p: [12, 13.4], a: [[[9, 8], [8.4, 4.6]], [[15, 8], [15.6, 4.6]]], l: [[[10.2, 17], [11.6, 20]], [[13.2, 18.2], [13.8, 22.8]]] },
+    { h: [13.2, 3.9], n: [12.6, 6.2], p: [12, 13.6], a: [[[10.2, 4.2], [9.6, 1.2]], [[15.2, 4.8], [17, 2.4]]], l: [[[11, 18], [10.4, 22.8]], [[14.4, 16.8], [13.2, 20]]] },
+    { h: [12, 4], n: [12, 6.4], p: [12, 13.8], a: [[[9, 6.8], [6.4, 7.8]], [[15, 6.8], [17.6, 5.6]]], l: [[[9.8, 18], [9.2, 22.8]], [[14.2, 18], [14.8, 22.8]]] }] },
+  leap: { dur: 0.9, fr: [
+    { ...PET_UP, a: [[[9.4, 9.4], [8, 11.4]], [[14.6, 9.4], [16, 11.4]]], l: [[[9, 16.8], [10, 21.4]], [[15, 16.8], [14, 21.4]]], t: [0, 1.4] },
+    { ...PET_UP, a: [[[9.8, 4.2], [9, 0.8]], [[14.2, 4.2], [15, 0.8]]], l: [[[11.4, 18.4], [11.2, 22.6]], [[12.6, 18.4], [12.8, 22.6]]], t: [0, -1] },
+    { ...PET_UP, a: [[[9, 4.4], [7.4, 1.6]], [[15, 4.4], [16.6, 1.6]]], l: [[[9.6, 16], [11.8, 18.4]], [[14.4, 16], [12.2, 18.4]]], t: [0, -3] },
+    { ...PET_UP, a: [[[9, 7.4], [6.8, 6.2]], [[15, 7.4], [17.2, 6.2]]], l: [[[9.6, 17.8], [9.6, 22.8]], [[14.4, 17.8], [14.4, 22.8]]] }] },
+  anx: { dur: 1.4, fr: [
+    { h: [12, 4.4], n: [12, 6.8], p: [12, 14], a: [[[8, 6.6], [10.4, 3.8]], [[16, 6.6], [13.6, 3.8]]], l: [[[11, 18.6], [9.8, 22.8]], [[13, 18.6], [14.2, 22.8]]], t: [-2, 0] },
+    { h: [12, 4.2], n: [12, 6.6], p: [12, 13.8], a: [[[8, 6.4], [10.4, 3.6]], [[16, 6.4], [13.6, 3.6]]], l: [[[11.8, 18.4], [11.6, 22.8]], [[12.2, 18.4], [12.4, 22.8]]], t: [-0.6, 0] },
+    { h: [12, 4.4], n: [12, 6.8], p: [12, 14], a: [[[8, 6.6], [10.4, 3.8]], [[16, 6.6], [13.6, 3.8]]], l: [[[11, 18.6], [9.8, 22.8]], [[13, 18.6], [14.2, 22.8]]], t: [0.8, 0] },
+    { h: [12, 4.2], n: [12, 6.6], p: [12, 13.8], a: [[[8, 6.4], [10.4, 3.6]], [[16, 6.4], [13.6, 3.6]]], l: [[[11.8, 18.4], [11.6, 22.8]], [[12.2, 18.4], [12.4, 22.8]]], t: [2, 0] }] },
+  flute: { dur: 2.6, fr: [   // 快活：盤腿坐著吹笛
+    { h: [12.8, 10.6], n: [11.4, 12.6], p: [9.4, 20], c: [8.8, 16.2], a: [[[13.8, 14.8], [14.2, 11.8]], [[12.8, 15.2], [16, 13.2]]], l: [[[16.4, 19.4], [12.6, 21.8]], [[15.2, 20.8], [11.2, 22]]], tool: [[13.8, 11.4], [20, 14]], smoke: [[20.4, 10.4, 0.35]] },
+    { h: [12.9, 10.9], n: [11.4, 12.8], p: [9.4, 20], c: [8.8, 16.2], a: [[[13.8, 15], [14.3, 12.1]], [[12.8, 15.4], [16.1, 13.5]]], l: [[[16.4, 19.4], [12.6, 21.8]], [[15.2, 20.8], [11.2, 22]]], tool: [[13.9, 11.7], [20.1, 14.3]], smoke: [[21, 8.4, 0.4], [20, 10, 0.3]] }] },
+  lounge: { dur: 3.2, fr: [   // 快活：側躺、手肘撐著頭、上面那條腿晃著
+    { h: [6.8, 13], n: [7.6, 15.4], p: [14.6, 19.6], c: [10.6, 18.4], a: [[[5.4, 19.4], [6, 14.6]], [[10.2, 17.2], [13.4, 18.2]]], l: [[[18.6, 21], [22.2, 21.6]], [[18, 18.6], [20.6, 21.2]]] },
+    { h: [6.8, 13.1], n: [7.6, 15.4], p: [14.6, 19.6], c: [10.6, 18.4], a: [[[5.4, 19.4], [6, 14.7]], [[10.2, 17.2], [13.4, 18.2]]], l: [[[18.6, 21], [22.2, 21.6]], [[17.8, 18.2], [20.8, 20.4]]] }] },
+  sway: { dur: 2.4, fr: [   // 快活：站著輕輕晃
+    { h: [11.6, 3.8], n: [11.8, 6.2], p: [12.4, 13.6], a: [[[9.8, 9.8], [9.4, 13]], [[14.2, 9.6], [15, 12.8]]], l: [[[11.4, 18.2], [11, 22.8]], [[13.4, 18.2], [13.8, 22.8]]] },
+    { h: [12.4, 3.8], n: [12.2, 6.2], p: [11.6, 13.6], a: [[[9.8, 9.6], [9, 12.8]], [[14.2, 9.8], [14.6, 13]]], l: [[[10.6, 18.2], [10.2, 22.8]], [[12.6, 18.2], [13, 22.8]]] }] },
+  // 互動
+  dangle: { dur: 0.5, fr: [   // 被抓起來：手腳亂揮
+    { h: [12, 2.6], n: [12, 5], p: [12, 12.4], a: [[[9.4, 7], [8, 4.6]], [[14.6, 7], [16, 9.6]]], l: [[[11, 17], [10.4, 21.6]], [[13.2, 16.6], [14.6, 20.6]]] },
+    { h: [12, 2.6], n: [12, 5], p: [12, 12.4], a: [[[9.4, 7], [8, 9.6]], [[14.6, 7], [16, 4.6]]], l: [[[10.8, 16.6], [9.4, 20.6]], [[13, 17], [13.6, 21.6]]] }] },
+  land: { dur: 1.1, once: 1, fr: [   // 摔下來、爬起來、拍拍灰
+    { h: [10, 13.2], n: [10.6, 15.2], p: [11.4, 21], a: [[[8.6, 18.4], [7.4, 21.6]], [[13, 18], [14.8, 21.4]]], l: [[[14.8, 20], [18.6, 22.6]], [[8.6, 21.6], [5.6, 22.6]]] },
+    { h: [12.4, 8], n: [12, 10.2], p: [11, 16.6], a: [[[13.2, 13.6], [14.4, 16.6]], [[11, 13.8], [10, 17]]], l: [[[14.4, 17.4], [14.6, 22.6]], [[9.6, 20.2], [7.2, 22.6]]] },
+    { ...PET_UP, a: [[[10.6, 9.6], [12.4, 12.4]], [[13.4, 9.6], [12, 12.2]]], l: [[[11, 18.4], [10.6, 22.8]], [[13, 18.4], [13.4, 22.8]]] },
+    { ...PET_UP, a: [[[10.6, 9.6], [12.6, 13.2]], [[13.4, 9.6], [11.6, 13]]], l: [[[11, 18.4], [10.6, 22.8]], [[13, 18.4], [13.4, 22.8]]] }] },
+  stumble: { dur: 0.8, once: 1, fr: [   // 被戳：往後一仰又站穩
+    { h: [9.6, 4.4], n: [10.4, 6.8], p: [12, 13.8], c: [10.6, 10.2], a: [[[7.6, 7], [5.8, 5.4]], [[13, 7.6], [15.4, 5.6]]], l: [[[11.4, 18.4], [11, 22.8]], [[13.6, 18.2], [15.4, 22.4]]], bang: [17.4, 5] },
+    { h: [10.6, 4], n: [11.2, 6.4], p: [12, 13.6], a: [[[8.6, 8.2], [7.4, 10.6]], [[14.2, 8.2], [16, 9.6]]], l: [[[11.2, 18.4], [10.8, 22.8]], [[13, 18.4], [13.6, 22.8]]], bang: [17.4, 5] },
+    { ...PET_UP, a: [[[10.6, 9.8], [10.2, 13.6]], [[13.4, 9.8], [13.8, 13.6]]], l: [[[11, 18.4], [10.6, 22.8]], [[13, 18.4], [13.4, 22.8]]] }] },
+  lookup: { dur: 1.4, once: 1, fr: [   // 坐著、躺著、垂頭的被戳：抬頭看一眼
+    { h: [12.8, 3.8], n: [12, 6.4], p: [11.8, 14], a: [[[11.4, 10.4], [11.8, 14]], [[13.4, 9.6], [15.4, 8.4]]], l: [[[11.4, 18.4], [11, 22.8]], [[12.4, 18.4], [12.6, 22.8]]], bang: [16.8, 3.6] },
+    { h: [12.9, 3.9], n: [12, 6.4], p: [11.8, 14], a: [[[11.4, 10.4], [11.8, 14]], [[13.6, 9.2], [15.8, 7.4]]], l: [[[11.4, 18.4], [11, 22.8]], [[12.4, 18.4], [12.6, 22.8]]] }] },
+  shoo: { dur: 1.2, once: 1, fr: [   // 戳太多次：揮手趕人
+    { ...PET_UP, a: [[[9.6, 10.4], [9.8, 13.8]], [[15.2, 5.4], [17.6, 3]]], l: [[[11, 18.4], [10.6, 22.8]], [[13, 18.4], [13.4, 22.8]]] },
+    { ...PET_UP, a: [[[9.6, 10.4], [9.8, 13.8]], [[15.6, 7], [18.6, 7.6]]], l: [[[11, 18.4], [10.6, 22.8]], [[13, 18.4], [13.4, 22.8]]] },
+    { ...PET_UP, a: [[[9.6, 10.4], [9.8, 13.8]], [[15.2, 5.4], [17.6, 3]]], l: [[[11, 18.4], [10.6, 22.8]], [[13, 18.4], [13.4, 22.8]]] },
+    { ...PET_UP, a: [[[9.6, 10.4], [9.8, 13.8]], [[15.6, 7], [18.6, 7.6]]], l: [[[11, 18.4], [10.6, 22.8]], [[13, 18.4], [13.4, 22.8]]] }] },
+};
+// 逸樂分段：at＝下限；中段勞動、再上去閒適，各有幾種每月輪換；恐懼時不看分數
+const PET_TIERS = [[0, ['suffer']], [15, ['depress']], [30, ['sad']], [45, ['carry', 'hoe']], [70, ['smoke', 'gaze', 'nap', 'flute', 'lounge']]];   // 跳舞、跳躍只在辦宴會那幾秒（petParty）   // 開局逸樂 60（基本值）＝勞動
+const PET_IDLE = new Set(['smoke', 'gaze', 'nap', 'flute', 'lounge']);
+const PET_LOW = new Set(['suffer', 'depress', 'sad', 'smoke', 'gaze', 'nap', 'flute', 'lounge']);   // 被戳時抬頭，不是往後一仰
+function petBase(j, anx, mo) { if (anx) return 'anx'; let t = PET_TIERS[0][1]; for (const [at, ks] of PET_TIERS) if (j >= at) t = ks; const i = (mo || 0) + (t.length > 2 ? pet.shift || 0 : 0); return t[(i % t.length + t.length) % t.length]; }   // 閒逸時點一下會換動作（pet.shift）
+// 岩畫筆觸：每段肢體是頭粗尾細的實心形，最後用雜訊讓邊緣不齊、顏料斑駁
+function petShape(f) {
+  const r = (v) => +v.toFixed(2), out = [];
+  const dot = (x, y, w) => out.push(`M${r(x - w)},${r(y)}a${r(w)},${r(w)} 0 1,0 ${r(2 * w)},0a${r(w)},${r(w)} 0 1,0 ${r(-2 * w)},0`);
+  const seg = (A, B, wa, wb) => { const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    out.push(`M${r(A[0] + nx * wa)},${r(A[1] + ny * wa)}L${r(B[0] + nx * wb)},${r(B[1] + ny * wb)}L${r(B[0] - nx * wb)},${r(B[1] - ny * wb)}L${r(A[0] - nx * wa)},${r(A[1] - ny * wa)}Z`); dot(A[0], A[1], wa); dot(B[0], B[1], wb); };
+  const m = f.c ? [(f.n[0] + 2 * f.c[0] + f.p[0]) / 4, (f.n[1] + 2 * f.c[1] + f.p[1]) / 4] : [(f.n[0] + f.p[0]) / 2, (f.n[1] + f.p[1]) / 2];
+  seg(f.n, m, 1.45, 1.05); seg(m, f.p, 1.05, 1.3);   // 胸寬、腰細、臀略寬
+  for (const [e, h] of f.a) { seg(f.n, e, 0.75, 0.6); seg(e, h, 0.6, 0.42); }
+  for (const [k, ft] of f.l) { seg(f.p, k, 1, 0.68); seg(k, ft, 0.68, 0.45); }
+  seg([f.h[0], f.h[1]], [f.n[0], f.n[1]], 0.5, 0.6); dot(f.h[0], f.h[1], 1.65);
+  if (f.load) { const [x, y, rx, ry] = f.load; out.push(`M${x - rx},${y}a${rx},${ry} 0 1,0 ${2 * rx},0a${rx},${ry} 0 1,0 ${-2 * rx},0`); }
+  if (f.tool) seg(f.tool[0], f.tool[1], 0.32, 0.32);
+  if (f.blade) seg(f.blade[0], f.blade[1], 0.55, 0.35);
+  if (f.pipe) { seg([f.pipe[0], f.pipe[1]], [f.pipe[2], f.pipe[3]], 0.3, 0.3); dot(f.pipe[2] + 0.3, f.pipe[3] - 0.4, 0.75); }
+  let extra = '';
+  if (f.smoke) extra += f.smoke.map(([x, y, rr]) => `<circle class="pet-sm" cx="${x}" cy="${y}" r="${rr}"/>`).join('');
+  if (f.z) extra += `<path class="pet-ln" d="M${f.z[0]},${f.z[1]} h2 l-2,2 h2"/>`;
+  if (f.wisp) extra += `<path class="pet-wisp" d="${f.wisp}"/>`;   // 煙：一縷彎彎的線往上捲
+  if (f.bang) { seg([f.bang[0], f.bang[1] - 3.6], [f.bang[0], f.bang[1] - 1.4], 0.5, 0.3); dot(f.bang[0], f.bang[1], 0.6); }
+  return `<g${f.t ? ` transform="translate(${f.t[0]} ${f.t[1]})"` : ''}><path d="${out.join('')}"/>${extra}</g>`;
+}
+const pet = { key: '', base: 'happy', play: null, t0: 0, flip: false, x: 0, y: 0, vy: 0, drag: null, pokes: [], raf: 0, fi: -1, falling: false };
+function petEl() {
+  if (pet.el) return pet.el;
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.id = 'joypet'; s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = '<defs><filter id="rockpaint" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="9" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.15" result="a"/><feComposite in="d" in2="a" operator="in"/></filter></defs><g class="pet-body" filter="url(#rockpaint)"></g>';
+  pet.el = s; petWire(s); return s;
+}
+function petAnim() { return PET[pet.play ? pet.play : pet.drag ? 'dangle' : pet.falling ? 'dangle' : pet.base]; }
+function petDraw(now) {
+  if (pet.until && now > pet.until) { pet.until = 0; if (pet.play === 'happy' || pet.play === 'leap') { pet.play = null; pet.t0 = now; } }   // 宴會的跳舞時間到了
+  const A = petAnim(), n = A.fr.length, el = pet.el; if (!el) return;
+  let i = Math.max(0, Math.floor(((now - pet.t0) / 1000) / (A.dur / n)));   // rAF 的時間可能比事件早一點
+  if (A.once && i >= n) {
+    const was = pet.play; pet.play = null; pet.t0 = now;
+    if ((was === 'lookup' || was === 'stumble') && PET_IDLE.has(pet.base)) { pet.shift = (pet.shift || 0) + 1; if (pet.args) petSet(...pet.args); }   // 閒著的人被戳：抬頭看你一眼，再坐下去時換一件事做
+    return petDraw(now);
+  }
+  i = A.once ? i : ((i % n) + n) % n;
+  const key = (pet.play || (pet.drag || pet.falling ? 'dangle' : pet.base)) + ':' + i;
+  if (key !== pet.key) { pet.key = key; el.querySelector('.pet-body').innerHTML = petShape(A.fr[i]); }
+  el.style.transform = `translate(${pet.x.toFixed(1)}px, ${pet.y.toFixed(1)}px)${pet.flip ? ' scaleX(-1)' : ''}`;
+}
+function petLoop(now) {
+  pet.raf = 0; if (!pet.el || !pet.el.isConnected) return;
+  const dt = Math.min(50, now - (pet.lt || now)); pet.lt = now;
+  if (pet.falling) {   // 放手：掉回地上（照實際經過的時間算，不受畫面更新率影響）
+    pet.vy += 0.0025 * dt; pet.y = Math.min(0, pet.y + pet.vy * dt); pet.x *= Math.pow(0.8, dt / 16);
+    if (pet.y >= 0) { pet.y = 0; pet.x = 0; pet.falling = false; pet.play = 'land'; pet.t0 = now; }
+  }
+  petDraw(now); pet.raf = requestAnimationFrame(petLoop);
+}
+function petParty() { const now = performance.now(); pet.play = Math.random() < 0.5 ? 'happy' : 'leap'; pet.t0 = now; pet.until = now + 6000; }   // 辦宴會：跳幾秒
+function petSet(j, anx, mo) { pet.args = [j, anx, mo]; const b = petBase(j, anx, mo); if (b !== pet.base) { pet.base = b; if (!pet.play) pet.t0 = performance.now(); } }
+function petMount(root) {   // 頂列重畫後把同一個小人放回逸樂格
+  const slot = root && root.querySelector('.joyslot'); if (!slot) return;
+  const el = petEl(); if (el.parentNode !== slot) slot.appendChild(el);
+  if (!pet.raf) pet.raf = requestAnimationFrame(petLoop);
+}
+function petWire(el) {
+  el.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId);
+    pet.drag = { sx: e.clientX, sy: e.clientY, ox: pet.x, oy: pet.y, moved: false }; pet.falling = false;
+  });
+  el.addEventListener('pointermove', (e) => {
+    const D = pet.drag, cell = el.closest('.hstat.joy');
+    if (!D) { if (PET_IDLE.has(pet.base)) { pet.flip = false; return; } const r = el.getBoundingClientRect(); pet.flip = e.clientX < r.left + r.width / 2 - 4; return; }   // 游標在哪邊就轉向哪邊；閒著的人不理游標
+    const dx = e.clientX - D.sx, dy = e.clientY - D.sy;
+    if (!D.moved && Math.hypot(dx, dy) < 4) return;
+    if (!D.moved) { D.moved = true; el.classList.add('drag'); pet.play = null; pet.t0 = performance.now(); }
+    const c = cell ? cell.getBoundingClientRect() : null, s = el.parentNode.getBoundingClientRect();   // 只能在逸樂格裡移動
+    let x = D.ox + dx, y = D.oy + dy;
+    if (c) { x = clamp(x, c.left - s.left - 4, c.right - s.right + 4); y = clamp(y, c.top - s.top - 14, 0); }
+    pet.x = x; pet.y = y; pet.flip = dx < 0;
+  });
+  const up = (e) => {
+    const D = pet.drag; if (!D) return; pet.drag = null; el.classList.remove('drag');
+    try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (D.moved) { pet.falling = true; pet.vy = 0; pet.t0 = performance.now(); return; }
+    const now = performance.now(); pet.pokes = pet.pokes.filter((t) => now - t < 2000); pet.pokes.push(now);   // 點一下＝戳
+    pet.play = pet.pokes.length >= 3 ? 'shoo' : PET_LOW.has(pet.base) ? 'lookup' : 'stumble'; pet.t0 = now;
+    if (pet.play === 'shoo') pet.pokes = [];
+  };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('pointerleave', () => { if (!pet.drag) pet.flip = false; });
+}
 function setHTML(el, h, after) {
   if (!el || el._h === h) return false;
   if (ptrEl && el.contains(ptrEl)) { pendHTML.set(el, [h, after]); return false; }
@@ -5707,6 +6056,9 @@ function renderTop() {
   document.documentElement.classList.toggle('winter', w);
   $('#chip-season').textContent = w ? '冬 · 東北季風' : (R.season.typhoonMonths.includes(st.m) ? '夏 · 颱風季' : '夏 · 南風');
   const ce = $('#chip-sea'); ce.textContent = open ? '海路開' : '封海'; ce.className = 'chip' + (open ? '' : ' alert');
+  { const C = R.clocks, clk = (el, k, v, marks, warn, tip) => { el.className = 'clk' + (v >= warn ? ' hot' : ''); el.title = tip; el.innerHTML = `<span class="k">${k}</span><b>${Math.round(v)}</b><i class="mt"><i style="width:${clamp(v, 0, 100)}%"></i>${marks.map((m) => `<s style="left:${clamp(m, 0, 100)}%"></s>`).join('')}</i>`; };   // 外面的兩個時鐘：跟季節、海路放同一排（村子之外的狀態）
+    clk($('#clk-vis'), '可見度', st.clocks.vis, [C.inquiry, C.report, C.consul], C.inquiry, `官府和洋人注意到塔拉摩的程度。刻度：${C.inquiry} 查問、${C.report} 上報、${C.consul} 領事`);
+    clk($('#clk-up'), '內陸緊張', st.clocks.upland, [R.raid.from], R.raid.from, `山上的人對塔拉摩的不滿。刻度：${R.raid.from} 以上會有夜襲`); }
   const away = [];
   for (const ms of st.missions) away.push(`${ms.route === 'sea' ? msShipName(st, ms) : '挑夫'}${ms.leg === 'out' ? '往蘇澳灣' : '回程'}`);
   const out = st.people.filter((p) => p.job && p.job.kind === 'region').length;
@@ -5726,30 +6078,30 @@ function renderLedger() {
   const meter = (k, v, marks) => `<div class="res more"><span class="k">${k}</span><span class="v">${fmt(v)}</span><div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rnd2(v)}" aria-label="${k}"><i style="width:${clamp(v, 0, 100)}%"></i>${marks.map((m) => `<b style="left:${clamp(m, 0, 100)}%"></b>`).join('')}</div></div>`;
   const daybar = `<span class="daybar" aria-hidden="true">${LAB_KEYS.map((k) => `<i class="lb-${k}" style="width:${(L[k] / H.day * 100).toFixed(1)}%"></i>`).join('')}<b style="left:${(GL / H.day * 100).toFixed(1)}%"></b></span>`;
   const lead = `<button type="button" class="lead" data-more aria-expanded="${ui.more}" title="能做事的人平均每天花在覓食、營造、守備的時數（近十天平均）；白線是目標 ${GL} 時。點開看一天怎麼過">`
-    + `<span class="lg hours ${L.live <= GL ? 'good' : L.live > 8 ? 'bad' : ''}"><i class="ic">工</i><span class="k">謀生工時</span><span class="v">${fmt(L.live, 1)}<small>時／日</small></span>${daybar}</span>`
-    + `<span class="lg"><i class="ic">樂</i><span class="k">逸樂</span><span class="v">${Math.round(joy)}</span></span><span class="lk" aria-label="互相帶動">⇄</span>`
-    + `<span class="lg"><i class="ic">文</i><span class="k">文化</span><span class="v">${fmt(st.res.culture || 0)}<span class="d">${sgn(r.culture)}</span></span></span>`
-    + `<span class="lg" title="人數；手上沒事的人；床位；孩子；病傷。林地 ${Math.round(forestShare(st) * 100)}%"><i class="ic">人</i><span class="k">人口</span><span class="v">${st.people.length}<span class="d${st.people.length > cap ? ' neg' : ''}">閒 ${r.idle} · 床 ${cap}${st.people.some((q) => q.child) ? ` · 孩 ${st.people.filter((q) => q.child).length}` : ''}${sick ? ` · 病 ${sick}` : ''}</span></span></span>`
-    + `<span class="lg apex"><span class="k">頂點 ${apex}/${CULT_WIN}</span><span class="v">${'●'.repeat(Math.min(apex, CULT_WIN))}${'○'.repeat(Math.max(0, CULT_WIN - apex))}</span></span></button>`;
+    + `<span class="lg hours ${L.live <= GL ? 'good' : L.live > 8 ? 'bad' : ''}"><span class="k">謀生工時</span><span class="v">${fmt(L.live, 1)}<small>時／日</small></span>${daybar}</span></button>`;
+  const hs = (k, v, d = '', cls = '', tip = '', more = false) => `<div class="hstat"${more ? ' data-more style="cursor:pointer"' : ''}${tip ? ` title="${tip}"` : ''}><span class="k">${k}</span><span class="v">${v}</span>${d ? `<span class="d ${cls}">${d}</span>` : ''}</div>`;   // 頂列：字＋數字，不加方塊圖示
   const all = [
     lead,
-    pill('糧', '存糧', `${fmt(mo, 1)}<small> 個月</small>`, `${sgn(r.net / Math.max(1, st.people.length * R.food.ration))}／月`, r.net < 0 ? 'neg' : '', `存糧 ${fmt(st.res.food)}（每月 ${sgn(r.net)}），照現在的人數夠吃幾個月；後面是每過一個月，存糧增減幾個月份。夠吃了大家就少採集、漁寮收工，不會一直囤`),
-    pill('材', '材料', fmt(st.res.wood), sgn(r.wood), '', '材料；每月增減。少了才有人去伐木'),
-    pill('作', '文化作物', fmt(st.res.ccrop || 0), sgn(r.ccrop), '', '每種田都產一些，粟、黍、麻、菸草較多：文化樹、會所擴建、宴會、釀酒要用'),
-    pill('銀', '銀', fmt(st.res.silver), loans(st, R).length ? `欠 ${fmt(loans(st, R).reduce((a, q) => a + q.D.owed, 0))}` : '債清', loans(st, R).some((q) => q.D.arrears > 0.5) ? 'neg' : '', (loans(st, R).map((q) => `欠${q.name} ${fmt(q.D.owed)} 銀，月息 ${fmt(q.rate * 100, 0)}%，${loanMonths(st, q)} 個月內來收 ${fmt(loanLeft(st, q))}`).join('；') || '債都還清了') + (st.wine ? `；合約每 ${st.wine.every} 個月送 ${st.wine.per} 單位酒上山` : '') + '。點一下看債帳').replace('<div class="res pill"', '<div class="res pill" data-more style="cursor:pointer"'),
+    `<div class="hstat joy" title="全村平均逸樂"><span class="joyslot"></span><span class="k">逸樂</span><span class="v">${Math.round(joy)}</span></div>`,
+    hs('文化', fmt(st.res.culture || 0), sgn(r.culture), '', '文化點；每月增減'),
+    hs('人', st.people.length, `閒 ${r.idle} · 床 ${cap}${st.people.some((q) => q.child) ? ` · 孩 ${st.people.filter((q) => q.child).length}` : ''}${sick ? ` · 病 ${sick}` : ''}`, st.people.length > cap ? 'neg' : '', `人數；手上沒事的人；床位；孩子；病傷。林地 ${Math.round(forestShare(st) * 100)}%`),
+    hs('糧', `${fmt(mo, 1)}<small> 個月</small>`, `${sgn(r.net / Math.max(1, st.people.length * R.food.ration))}／月`, r.net < 0 ? 'neg' : '', `存糧 ${fmt(st.res.food)}（每月 ${sgn(r.net)}），照現在的人數夠吃幾個月；後面是每過一個月，存糧增減幾個月份。夠吃了大家就少採集、漁寮收工，不會一直囤`),
+    hs('材', fmt(st.res.wood), sgn(r.wood), '', '材料；每月增減。少了才有人去伐木'),
+    hs('銀', fmt(st.res.silver), loans(st, R).length ? `欠 ${fmt(loans(st, R).reduce((a, q) => a + q.D.owed, 0))}` : '債清', loans(st, R).some((q) => q.D.arrears > 0.5) ? 'neg' : '', (loans(st, R).map((q) => `欠${q.name} ${fmt(q.D.owed)} 銀，月息 ${fmt(q.rate * 100, 0)}%，${loanMonths(st, q)} 個月內來收 ${fmt(loanLeft(st, q))}`).join('；') || '債都還清了') + (st.wine ? `；合約每 ${st.wine.every} 個月送 ${st.wine.per} 單位酒上山` : '') + '。點一下看債帳', true),
     `<button type="button" class="morebtn" data-more aria-expanded="${ui.more}">${ui.more ? '收起' : '更多'}</button>`,
     res('存糧', fmt(st.res.food), `${sgn(r.net)}／月`, '', 'more'),
+    res('文化作物', fmt(st.res.ccrop || 0), `${sgn(r.ccrop)}／月`, '', 'more', '每種田都產一些，粟、黍、麻、菸草較多：文化樹、會所擴建、宴會、釀酒要用'),
     res('經濟作物', fmt(st.res.cash || 0, 1), `${sgn(r.cash)}／月`, '', 'more'),
     ...((st.res.pearl || 0) > 0.05 || r.pearl > 0.01 ? [res('珍珠', Math.floor(st.res.pearl || 0), `${sgn(r.pearl)}／月`, '', 'more')] : []),
     ...Object.entries(R.proc).filter(([k]) => (st.res[k] || 0) > 0.05 || r[k] > 0.05 || (r.use && r.use[k])).map(([k, A]) => res(A.name, fmt(st.res[k] || 0, 1), `${sgn(r[k] - ((r.use && r.use[k]) || 0))}／月`, '', 'more')),
     ...Object.entries(R.alc).filter(([k]) => (st.res['a_' + k] || 0) > 0.05 || r['a_' + k] > 0.05).map(([k, A]) => res(A.name, fmt(st.res['a_' + k] || 0, 1), `${sgn(r['a_' + k])}／月`, '', 'more')),
     ...[['糖', 'sugar', '蔗廍'], ['藤', 'rattan', '伐木寮'], ['樟腦', 'camphor', '腦灶'], ['煤', 'coal', '區域圖的山區煤礦']].filter(([, k]) => st.res[k] > 0.05 || r[k] > 0.05).map(([n, k, src]) => res(n, fmt(st.res[k], 1), r[k] > 0.05 ? `${sgn(r[k])}／月` : `來自${src}`, '', 'more')),
     res('採集', `${sgn(r.forage)}`, `／月 · ${r.idle} 人`, '', 'more'),
-    meter('可見度', st.clocks.vis, [R.clocks.inquiry, R.clocks.report, R.clocks.consul]),
-    meter('內陸緊張', st.clocks.upland, []),
   ];
   const isMore = (h) => h.includes('class="res more"') || h.includes('class="res  more"');
-  setHTML($('#ledger'), all.filter((h) => !isMore(h)).join(''));
+  petSet(joy, st.people.some((q) => q.jt && q.jt.parts && q.jt.parts.恐懼), Math.floor(((S.months || 0) * TPM + (st.sub || 0)) / 15));   // 每 15 天自己換一個動作（正常速度約 30 秒）
+  setHTML($('#ledger'), all.filter((h) => !isMore(h)).join(''), petMount);
+  petMount($('#ledger'));
   setHTML($('#ledger-more'), all.filter(isMore).map((h) => h.replace(' more"', '"')).join(''));
   if (ui.more || true) {
     const d = Math.max(1, S.hDays || 1), avg = ((S.h_surv || 0) + (S.h_mat || 0) + (S.h_guard || 0)) / d;
@@ -5788,6 +6140,7 @@ function renderAlerts() {
   const node = CULT.find((c) => !(st.cult && st.cult[c.id]) && !cultWhy(st, c)); if (node) A.push(['good', `可以解鎖文化「${node.name}」`, 'open-cult']);
   { const due = loans(st, R).filter((q) => loanMonths(st, q) <= 1 && loanLeft(st, q) > 0.5); if (due.length) A.unshift([st.res.silver >= due.reduce((a, q) => a + loanLeft(st, q), 0) ? 'info' : 'bad', `下個月債主來收：${due.map((q) => `${q.name} ${fmt(loanLeft(st, q))}`).join('、')} 銀${st.res.silver < due.reduce((a, q) => a + loanLeft(st, q), 0) ? `，手上只有 ${fmt(st.res.silver)}` : ''}`, 'go-suao-debt']); }
   if (st.wine && st.wine.nextAt - st.stats.months <= 1 && tribStock(st) < st.wine.per + (st.wine.owe || 0)) A.push(['warn', `下個月要送 ${fmt(st.wine.per + (st.wine.owe || 0), 1)} 單位酒上山，酒不夠`, 'al-cat', '生產']);
+  for (const z of [2, 3]) if (squatOn(st, z)) { const k = squatK(st, R, z); A.push(['warn', `${ZONE_NAME[z]}沒有合約：內陸緊張每月 +${fmt(R.squat.upland * k, 1)}、可見度每月 +${fmt(R.squat.vis * k, 1)}`, 'al-hall']); }
   if (hallOf(st) && !feastWhy(st, R)) A.push(['good', '可以辦宴會', 'al-hall']);
   { const ws = st.blds.find((b) => b.t === 'workshop' && b.s === 'ok' && !b.art), A2 = artTypes(st, R); if (ws && A2.some((q) => (st.res.culture || 0) >= q[2])) A.push(['good', '工坊閒著，可以開工創作', 'al-ws']); }
   setHTML(el, A.slice(0, 6).map(([c, t, a, cat]) => `<button type="button" class="${c}" data-act="${a}"${cat ? ` data-cat="${cat}"` : ''}>${esc(t)}</button>`).join(''));
@@ -5828,7 +6181,7 @@ function renderLabels() {
     lbl(at(40, 1), '陡丘'); lbl(at(22, 9.6), '北溪'); lbl(at(14, 32.4), '南溪'); lbl(at(52, 21.5), '出海口沙洲'); lbl(at(66.5, 18), '海');
     const sb = ui.sel.kind === 'bld' && bldById(st, ui.sel.id);
     if (sb) { const a = ui.v3 ? at(sb.x + bw(sb) / 2, sb.y + bh(sb) + 0.45) : at(sb.x + bw(sb), sb.y + bh(sb)); if (!ui.v3) a[1] += 4; lbl(a, esc(bldTitle(st, sb)) + (sb.s === 'plan' ? (sb.rz ? '（拆除中）' : sb.mv ? '（搬遷中）' : '（施工中）') : ''), ''); }
-    if (ui.sel.kind === 'tile' && !ui.place) h += tilePop(ui.sel.x, ui.sel.y, at(ui.sel.x + 1, ui.sel.y + 1));
+    if (ui.sel.kind === 'tile' && !ui.place && !ui.tileHide) h += tilePop(ui.sel.x, ui.sel.y, at(ui.sel.x + 1, ui.sel.y + 1));
     const ex = (a, go, txt) => { if (ok(a)) h += `<button type="button" class="exitl" data-go="${go}"${a.w || ''} style="left:${a[0]}%;top:${a[1]}%">${txt}</button>`; };
     ex(at(30.5, 1.2), 'r_lamo', '↑ 往 Lamo'); ex(at(1.5, 9.5), 'r_post', '← 北溪上游'); ex(at(63, 6), 'suao', '↑ 往蘇澳灣');
     h += `<span class="zoombar">${ui.v3 ? `<button type="button" class="rotmode" data-rotmode="1" aria-pressed="${!!ui.dragRot}" title="${ui.dragRot ? '拖曳：轉視角（再按一次回到平移）' : '拖曳：平移（按一下改成轉視角）'}">${ui.dragRot ? '轉' : '移'}</button>` : ''}${ui.v3 ? '<button type="button" data-rot="1" aria-label="向左轉" title="旋轉視角（也可以按住右鍵拖曳，或按 Q／E）">⟲</button><button type="button" data-rot="-1" aria-label="向右轉">⟳</button>' : ''}<button type="button" data-zoom="1" aria-label="放大"${ui.zoom >= ZMAX - 0.01 ? ' disabled' : ''}>＋</button><button type="button" data-zoom="-1" aria-label="縮小"${ui.zoom <= 1.01 ? ' disabled' : ''}>－</button></span>`;
@@ -5866,9 +6219,8 @@ function tilePop(x, y, a) {
   else {
     const opts = BUILD_MENU.filter((k) => BDEF[k].on.includes(t) && k !== 'clear');
     if (exposedRect(st, R, x, y, 1, 1)) h += `<span class="hint">靠水（${R.typhoon.exposeR} 格內有溪或海）：蓋在這裡的東西颱風時沒加固會壞。</span>`;
-    h += `<span class="note">${opts.length ? '可以蓋：' + opts.map((k) => BDEF[k].name).join('、') : '這裡不能蓋東西。'}</span>`;
     if (myRoadAt(st, x, y)) h += `<div class="opts"><button type="button" data-act="unroad" data-x="${x}" data-y="${y}">拆掉這格${t === 'plank' ? '木板路' : '路'}</button></div>`;
-    if (t === 'forest') h += `<div class="opts">${buildBtnS('clear', fitAt(st, 'clear', x, y))}${!cultLack(st, 'hammock') && !canPlace(st, 'hammock', x, y) ? buildBtnS('hammock', { x, y }) : ''}${!cultLack(st, 'treehouse') && !canPlace(st, 'treehouse', x, y) ? buildBtnS('treehouse', { x, y }) : ''}</div><span class="hint">清林會惹惱山上的人。</span>`;   // 點樹：清林，或（文化樹解鎖、這格能蓋時）直接蓋吊床林
+    if (t === 'forest') h += `<div class="opts">${buildBtnS('clear', fitAt(st, 'clear', x, y))}${!cultLack(st, 'hammock') && !canPlace(st, 'hammock', x, y) ? buildBtnS('hammock', { x, y }) : ''}${!cultLack(st, 'treehouse') && !eraLack(st, 'treehouse') && !canPlace(st, 'treehouse', x, y) ? buildBtnS('treehouse', { x, y }) : ''}</div><span class="hint">清林會惹惱山上的人。</span>`;   // 點樹：清林，或（文化樹解鎖、這格能蓋時）直接蓋吊床林
   }
   const tx = a[0] > 62 ? 'calc(-100% - 6px)' : '6px', ty = a[1] > 55 ? 'calc(-100% - 6px)' : '6px';
   return `<div class="tilepop"${a.w || ''} style="left:${a[0]}%;top:${a[1]}%;transform:translate(${tx},${ty})">${h}</div>`;
@@ -5914,7 +6266,7 @@ function renderBuildBar() {
   el.classList.toggle('noth', !ui.v3);
   const plans = st.blds.filter((b) => b.s === 'plan' || b.s === 'dmg').length;
   const cur = BUILD_GROUPS.find((g) => g[0] === ui.buildCat);
-  setHTML(el, (cur ? `<div class="dtray" role="group" aria-label="${cur[0]}">${((l) => (cur[0] === '逸樂' ? leisureOrder(l) : cur[0] === '生產' ? [...l.filter((t) => !cardWhy(t)), ...l.filter((t) => cardWhy(t))] : l))(cur[1].filter((t) => (t !== 'bridge' || (st.rights || {})[2]) && (!BDEF[t].flag || flagOK(st, BDEF[t])))).map(buildCard).join('')}</div>` : '')
+  setHTML(el, (cur ? `<div class="dtray" role="group" aria-label="${cur[0]}">${((l) => (cur[0] === '逸樂' ? leisureOrder(l) : cur[0] === '生產' ? [...l.filter((t) => !cardWhy(t)), ...l.filter((t) => cardWhy(t))] : l))(cur[1].filter((t) =>  (!BDEF[t].flag || flagOK(st, BDEF[t])))).map(buildCard).join('')}</div>` : '')
     + `<div class="dtabs" role="toolbar" aria-label="建造">${BUILD_GROUPS.map(([g]) => `<button type="button" class="bcat" data-cat="${g}" aria-expanded="${!!cur && g === cur[0]}">${g}</button>`).join('')}<i class="dsep"></i>`
     + (ui.place && canRot(ui.place.show || ui.place.type) ? `<button type="button" class="dmini" data-act="turn-place" title="轉 90°（R 鍵）">轉向</button>` : '')
     + `<button type="button" class="dmini bplans" data-bar="plans" title="施工中、待修的地方">工地 ${plans}</button>`
@@ -6098,7 +6450,7 @@ function bldPanel(id) {
   if (HALLS.includes(b.t) && b.s === 'ok') {
     const pr = production(st, R, st.m), hg = hallGoers(st, R), seats = R.buildings[b.t].seats + cx(st, 'seats');
     h += `<h3><span>在會所（閒置的人自己來）</span><span class="num">${hg.length}／${seats}</span></h3>` + (hg.length ? '<div class="plist">' + hg.map((p) => `<div class="prow"><span class="who"><button type="button" class="link" data-act="person" data-id="${p.id}">${esc(pname(p))}</button></span><span class="stats">樂<i>${p.rev.includes('le') ? p.s.le : '?'}</i></span><span></span></div>`).join('') + '</div>' : '<p class="note">沒有閒置的人。</p>');
-    { const fw = feastWhy(st, R), fp = feastPower(st, R); h += `<h3><span>宴會</span><span class="num">宴會力 ${fmt(fp.power, 1)}</span></h3><p class="note">花糧 ${R.feast.food}，加上酒 ${R.feast.alc}（有酒先用最好的酒，宴會力加更多）或文化作物 ${R.feast.ccrop}。${fp.al ? `這次會喝${fp.al[1].name}。` : ''}全體逸樂與文化點上升，消息傳出去還會有人自己來入夥（不用安家費，要有空床）。會所裡奏樂的人越多、樂越高，宴會越好；荷恩在塔拉摩也加成。</p><div class="row"><button type="button" class="primary" data-act="feast"${fw ? ' disabled' : ''}>${fw ? esc(fw) : '辦宴會'}</button></div>`; }
+    { const fw = feastWhy(st, R), fp = feastPower(st, R); h += `<h3><span>宴會</span><span class="num">宴會力 ${fmt(fp.power, 1)}</span></h3><p class="note">花糧 ${R.feast.food}，加上酒 ${R.feast.alc}（有酒先用最好的酒，宴會力加更多）或文化作物 ${R.feast.ccrop}。${fp.al ? `這次會喝${fp.al[1].name}。` : ''}全體逸樂與文化點上升，消息傳出去還會有人自己來入夥（不用安家費，要有空床）。會所裡奏樂的人越多、樂越高，宴會越好；荷恩在塔拉摩也加成。</p><div class="row"><button type="button" class="primary" data-act="feast"${fw ? ' disabled' : ''}>${fw ? esc(fw) : '辦宴會'}</button></div>${(() => { const calm = uplandCalm(st, R), gp = giftPlan(st, R), rd = gp.rd; return `<p class="note">也可以請山上的人來：另外喝掉酒 ${fmt(gp.wine, 1)}、吃掉糧 ${fmt(gp.food)}${rd.need > 0.05 ? (gp.clears ? `；其中 ${fmt(rd.need, 1)} 抵${rd.base > 0 ? '一年的' : '欠的'}${rd.name}（一單位酒折 ${R.gift.wineSilver} 銀），其餘算送給山上的禮` : `；不夠清償一年的${rd.name}（要 ${fmt(rd.need, 1)}），只能先抵欠的`) : '，都算送給山上的禮'}；山上之後會回禮。</p>${(() => { const G = st.gift; if (!G || !G.chief) return ''; return `<p class="note">${esc(G.chief)}：往來 ${G.n} 次${G.bal > 0.5 ? '，山上還沒回禮' : G.bal < -0.5 ? `，塔拉摩欠山上 ${fmt(-G.bal, 1)}` : ''}。</p>`; })()}<div class="row"><button type="button" data-act="feast" data-k="mtn"${fw || !calm ? ' disabled' : ''}>${fw ? esc(fw) : calm ? '辦宴會，請山上的人' : '內陸緊張，山上的人不會來'}</button></div>`; })()}${[2, 3].filter((z) => squatOf(st, z)).map((z) => { const fp2 = fixPlan(st, R, z), zn = ZONE_NAME[z]; return `<p class="note">${zn}沒有合約${squatOn(st, z) ? '，山上的人已經知道了' : ''}。辦宴會修補關係：請頭目來談，不管內陸緊不緊張都會來；要送的禮一共 ${fmt((z === 3 ? R.gift.landGift2 : R.gift.landGift1) * R.squat.feastMul)}，還差 ${fmt(fp2.need, 1)}。這場會喝掉酒 ${fmt(fp2.wine, 1)}、吃掉糧 ${fmt(fp2.food)}，${fp2.clears ? '可以補足' : '還補不足，先記著'}。補足之後，這塊地算頭目讓出的（沒有成文契約）。</p><div class="row"><button type="button" data-act="feast" data-k="fix" data-z="${z}"${fw ? ' disabled' : ''}>${fw ? esc(fw) : `辦宴會修補關係${squatOf(st, 2) && squatOf(st, 3) ? `（${zn}）` : ''}`}</button></div>`; }).join('')}`; }
     h += `<p class="note"><button type="button" class="small" data-act="open-cult">文化樹</button></p><p class="note">本月：文化點 ${sgn(pr.culture)}。樂高的先坐進會所；有人被派去工作，空位由下一個閒置的人補上。</p>`;
   }
   if (d.tend && b.s !== 'plan') {
@@ -6182,11 +6534,10 @@ function regionPanel(id) {
 }
 function suaoPanel() {
   const f = ui.f.mission, open = seaOpen(R, st.m), next = (st.m % 12) + 1;
-  const idle = freePeople(st);
-  const sk = routeStat(f.route), skN = STAT_NAME[sk];
+  const sk = routeStat(f.route), skN = STAT_NAME[sk], idle = sailPool(st, sk);
   if (!st.ships.some((q) => q.id === f.ship && !shipWhy(st, q))) f.ship = (st.ships.find((q) => !shipWhy(st, q)) || {}).id || '';
   const shSel = st.ships.find((q) => q.id === f.ship);
-  if (!idle.find((p) => p.id === f.recruiter)) f.recruiter = (idle.slice().sort((a, b) => b.s[sk] - a.s[sk])[0] || {}).id || '';
+  if (!idle.find((p) => p.id === f.recruiter)) f.recruiter = (idle[0] || {}).id || '';
   let h = `<header class="sel-head"><h2>${esc(placeName('suao'))}</h2><div class="chips"><span class="chip${open ? '' : ' alert'}">${open ? '海路開' : '封海'}</span>${st.missions.length ? `<span class="chip on">${st.missions.length} 隊在途</span>` : ''}</div></header>`;
   if (st.missions.length) h += st.missions.map((ms) => `<p class="note">${ms.route === 'sea' ? msShipName(st, ms) : '挑夫'} · ${ms.leg === 'out' ? '前往蘇澳灣' : '回程'} · 還要 ${ms.left} 天${ms.leg === 'back' ? ` · 新人 ${ms.recruits.length}` : ''}</p>`).join('');
   h += '<h3><span>這一趟</span></h3><div class="form-grid">';
@@ -6198,7 +6549,7 @@ function suaoPanel() {
     h += `<div class="field"><label for="mf-ship">船</label><select id="mf-ship" data-mf="ship">${st.ships.map((q) => `<option value="${q.id}"${q.id === f.ship ? ' selected' : ''}${shipWhy(st, q) ? ' disabled' : ''}>${esc(shipLabel(q))} · 載重 ${shipCap(st, R, q)}${shipWhy(st, q) ? ' · ' + shipWhy(st, q) : ''}</option>`).join('')}</select></div>`;
     for (const q of st.ships.filter((q) => q.lost)) h += shipRebuildRow(q);
   }
-  h += `<div class="field"><label for="mf-rec">帶隊的人（${skN}越高，酒館裡願意跟的人越多）</label><select id="mf-rec" data-mf="recruiter">${idle.slice().sort((a, b) => b.s[sk] - a.s[sk]).map((p) => `<option value="${p.id}"${p.id === f.recruiter ? ' selected' : ''}>${esc(pname(p))} · ${skN} ${p.s[sk]}</option>`).join('') || '<option value="">沒有閒置的人</option>'}</select></div>`;
+  h += `<div class="field"><label for="mf-rec">帶隊的人（${skN}越高，酒館裡願意跟的人越多）</label><select id="mf-rec" data-mf="recruiter">${idle.map((p) => `<option value="${p.id}"${p.id === f.recruiter ? ' selected' : ''}>${esc(pname(p))} · ${skN} ${p.s[sk]}${p.job ? ` · ${esc(jobLabel(p))}` : ''}</option>`).join('') || '<option value="">沒有能抽身的人</option>'}</select></div>`;
   h += `<div class="field"><label for="mf-budget" id="mf-budget-lbl">${budgetLabel(f)}</label><div class="row"><input type="number" id="mf-budget" min="0" max="${Math.floor(st.res.silver)}" value="${effBudget(f)}" data-mf="budget">${f.budgetAuto ? '' : '<button type="button" class="small" data-act="budget-auto">改回估算</button>'}</div></div>`;
   h += '</div>';
   const tabs = [['tavern', '酒館'], ['market', '市集'], ['diplo', '外交']];
@@ -6277,10 +6628,11 @@ function shipRebuildRow(q) {
 function missionCalc() {
   const f = ui.f.mission, P = R.sea;
   const income = missionIncome(f);
-  const goods = f.camphor + f.rattan + f.coal + f.woodSell + f.cashSell + f.foodSell + (f.sakeSell || 0) + (f.whiskySell || 0) + (f.pearlSell || 0) + (f.sugarSell || 0), need = crewNeed(R, f.route, goods), idleN = freePeople(st).length;
+  const goods = f.camphor + f.rattan + f.coal + f.woodSell + f.cashSell + f.foodSell + (f.sakeSell || 0) + (f.whiskySell || 0) + (f.pearlSell || 0) + (f.sugarSell || 0), need = crewNeed(R, f.route, goods), pool = sailPool(st, routeStat(f.route)), idleN = pool.length, rec0 = pool.find((p) => p.id === f.recruiter), go = [rec0, ...pool.filter((p) => p !== rec0).slice(0, need - 1)].filter(Boolean), pulled = {};
+  for (const p of go) if (p.job) { const b = bldById(st, p.job.id), nm = p.job.kind === 'build' ? '工地' : b ? BLD_NAME[b.t] : jobLabel(p); pulled[nm] = (pulled[nm] || 0) + 1; }   // 會從哪些崗位抽人
   const sh = f.route === 'sea' && st.ships.find((q) => q.id === f.ship), capTxt = sh ? ` · 貨 ${goods}／載重 ${shipCap(st, R, sh)}` : '';
   const host = R.recruit.hostBase + st.clocks.vis * R.recruit.hostVis + f.camphor * 0.002;
-  return `這趟：招人 ${f.recruit ? '是' : '否'} · 外交 ${{ none: '無', bribe: '打點官府', loan: '洋行賒帳' }[f.diplo]}${repayWant(f) ? ` · 還債約 ${fmt(repayWant(f))}` : ''} · 賣貨約 ${fmt(income)} 銀 · 可用 ${fmt(income + effBudget(f))} 銀${capTxt} · 出隊 ${need} 人（帶隊的人加 ${need - 1} 名${STAT_NAME[routeStat(f.route)]}高的閒置者${idleN < need ? `，現在閒置只有 ${idleN} 人` : ''}） · 在港遇麻煩的機率約 ${fmt(clamp(host, 0, 1) * 100)}%`;
+  return `這趟：招人 ${f.recruit ? '是' : '否'} · 外交 ${{ none: '無', bribe: '打點官府', loan: '洋行賒帳' }[f.diplo]}${repayWant(f) ? ` · 還債約 ${fmt(repayWant(f))}` : ''} · 賣貨約 ${fmt(income)} 銀 · 可用 ${fmt(income + effBudget(f))} 銀${capTxt} · 出隊 ${need} 人（帶隊的人加 ${need - 1} 名${STAT_NAME[routeStat(f.route)]}高的人，先用閒人${Object.keys(pulled).length ? `；會從${Object.entries(pulled).map(([k, v]) => `${k}抽 ${v} 人`).join('、')}` : ''}${idleN < need ? `；能抽身的只有 ${idleN} 人` : ''}） · 在港遇麻煩的機率約 ${fmt(clamp(host, 0, 1) * 100)}%`;
 }
 function personPanel(id) {
   const p = st.people.find((q) => q.id === id);
@@ -6472,7 +6824,7 @@ function helpPanel() {
   <li>「Talamo 據點」：下方的建造列選分類、選建築，再點地面擺放。閒著的人會自己去蓋。預設「自理」：田有人照料、材料少了才伐木、夠吃就收工，不必一個個派人。</li><li>上方「謀生工時」是能做事的人平均每天花在覓食、營造、守備的時數；剩下的是閒暇。閒著的人待在逸樂場所，累積逸樂和文化，兩者互相帶動。</li>
   <li>據點畫面右上角的＋可以放大，放大後可以拖曳移動，也可以用滑鼠滾輪、方向鍵。</li>
   <li>小屋提供床位。床位滿了，在酒館就帶不回人。</li>
-  <li>清軍：1869 年 11 月會來燒塔拉摩（可見度高會提早），守備力＝站崗的人（有槍更強）＋其他人當民兵＋工事；守不住塔拉摩被燒。之後 1878、1888 年的兩次都先在 Lamo 上岸、在 Lamo 解決，不會打到塔拉摩。Lamo 的武裝（蘇澳灣買）擋得住就只要修，擋不住要重建；武裝都會留著。Lamo 武裝越重，可見度每月降得越多。1874 年有清軍開路經過。每次之後會有流動的人來到出海口。</li><li>結局：1898 年 5 月，台灣總督府的特使會來要塔拉摩成立大南澳拓殖株式會社；不論簽不簽，都在這時結算分數。結算有兩份報告：會社的收購評估、Anaki Umber 的民族誌。三支文化到頂也有結局。結算後都可以繼續住下去。</li><li>釀酒：小米酒工坊看粟田＋黍田，米酒工坊看稻田（蒸餾室可抵）；米酒工坊一格內有麴室可改釀清酒，清酒工坊一格內有蒸餾室和木桶酒窖可改釀威士忌（另耗煤與銀）。各級都要先解鎖文化樹。辦宴會有酒先用酒，宴會更好。</li><li>宴會：在會所辦，花糧和文化作物。全體逸樂、文化點上升，還會有人自己來入夥（不用安家費，要有空床）。會所裡奏樂的人、荷恩、文化樹「宴會」都會讓宴會更好。</li><li>田依物種蓋，每種同時產出糧、經濟作物、文化作物，比例不同（滑鼠停在建造鈕上可看）。經濟作物可在蘇澳灣換糧或銀；文化作物不能交易，只能自己種。田、菜園都不用一直有人在場。每月只要有人來照料過一次就有收成（地圖上插紅旗的是本月還沒人來過的）；來的人走一趟就回去閒著。「一鍵派遣」會替每塊沒照料的地各派一人。</li><li>會所：不用派人。閒著的人會自己聚到會所（樂高的先，有座位上限），全體逸樂上升，並累積文化；他們仍算閒置。逸樂是大家的逸樂，太低的人會搭船離開。</li>
+  <li>清軍：1869 年 11 月會來燒塔拉摩（可見度高會提早），守備力＝站崗的人（有槍更強）＋其他人當民兵＋工事；守不住塔拉摩被燒。之後 1878、1888 年的兩次都先在 Lamo 上岸、在 Lamo 解決，不會打到塔拉摩。Lamo 的武裝（蘇澳灣買）擋得住就只要修，擋不住要重建；武裝都會留著。Lamo 武裝越重，可見度每月降得越多。1874 年有清軍開路經過。每次之後會有流動的人來到出海口。</li><li>結局：1898 年 5 月，台灣總督府的特使會來要塔拉摩成立大南澳拓殖株式會社；不論簽不簽，都在這時結算分數。結算有兩份報告：台灣總督府的殖產調查書、人類學家安場博士的民族誌。三支文化到頂也有結局。結算後都可以繼續住下去。</li><li>釀酒：小米酒工坊看粟田＋黍田，米酒工坊看稻田（蒸餾室可抵）；米酒工坊一格內有麴室可改釀清酒，清酒工坊一格內有蒸餾室和木桶酒窖可改釀威士忌（另耗煤與銀）。各級都要先解鎖文化樹。辦宴會有酒先用酒，宴會更好。</li><li>宴會：在會所辦，花糧和文化作物。全體逸樂、文化點上升，還會有人自己來入夥（不用安家費，要有空床）。會所裡奏樂的人、荷恩、文化樹「宴會」都會讓宴會更好。</li><li>田依物種蓋，每種同時產出糧、經濟作物、文化作物，比例不同（滑鼠停在建造鈕上可看）。經濟作物可在蘇澳灣換糧或銀；文化作物不能交易，只能自己種。田、菜園都不用一直有人在場。每月只要有人來照料過一次就有收成（地圖上插紅旗的是本月還沒人來過的）；來的人走一趟就回去閒著。「一鍵派遣」會替每塊沒照料的地各派一人。</li><li>會所：不用派人。閒著的人會自己聚到會所（樂高的先，有座位上限），全體逸樂上升，並累積文化；他們仍算閒置。逸樂是大家的逸樂，太低的人會搭船離開。</li>
   <li>林地可以「清林」改成草地，產出材料，但會惹惱山上的人。</li>
   <li>「區域圖」：建哨站，把人外派過去種田、採樟、挖煤或站哨。</li>
   <li>「蘇澳灣」：派人帶銀過去，在酒館招人、在市集買賣、找官府或洋行辦外交。</li></ul>
@@ -6481,7 +6833,7 @@ function helpPanel() {
   <h3><span>兩條警戒線</span></h3>
   <ul><li>可見度：越顯眼，清廷越注意你。到頂就會被下令撤離。打點官府可以壓低。</li><li>內陸緊張：熬腦、清林、外派、哨站越多，山上越不滿，夜襲越多。山谷哨站能擋。</li></ul>
   <h3><span>還沒做好的</span></h3>
-  <ul><li>文化樹、工時與宴會、酒、新手教學，都還在調整。</li><li>遊戲進度不會存檔，重新整理就重開。</li></ul>
+  <ul><li>文化樹、工時與宴會、酒、新手教學，都還在調整。</li></ul>
   ${DEV ? '<p class="hint">開發者模式已開啟：可用「敘事」分頁編修卡片與圖片，「調參」分頁改規則。網址拿掉 #dev 即關閉。</p>' : ''}
   </div>`;
 }
@@ -6544,14 +6896,15 @@ function endFacts(st, R) {
   const prodV = yr * (B.prodYears ?? 5);   // × 五年（五年理蕃計畫）；進估值，也進結算分數的經濟
   const up = st.clocks.upland || 0, upFrom = R.raid.from ?? 30, aiyu = up > upFrom ? prodV * (B.aiyu ?? 0.5) * (up - upFrom) / (100 - upFrom) : 0;   // 隘勇線經費：內陸緊張過了 30（夜襲、守夜開始的那條線）才扣，100 時扣掉產業的一半
   const toil = prodV * (B.toilMax ?? 0.25) * clamp((hrs - (B.toilFrom ?? 6)) / Math.max(0.5, (B.toilTo ?? 10) - (B.toilFrom ?? 6)), 0, 1);   // 耐勞加計：工時越長、總督府眼中越值錢（只進估值，不進結算分數）
-  const base = goods + gunsV + prodV + toil - aiyu + bld - debt, mid = B.milMid ?? 20, milB = mil < mid ? -(B.milPen ?? 0) * (1 - mil / mid) : (B.milCap || 0) * Math.min(1, (mil - mid) / Math.max(1, (B.milRef || 100) - mid)), price = Math.round(base * B.k * (base > 0 ? 1 + milB : 1));   // 武裝 0 打折、到 milMid 不加不減、到 milRef 加滿   // 有武裝，總督府估價時多加幾成
+  const open = Object.keys(st.zones || {}).filter((z) => st.zones[z]), landN = open.reduce((a, z) => a + (ZONE_N[z] || 0), 0), deedShare = landN ? open.filter((z) => (st.noDeed || {})[z] || (+z >= 2 && !(st.rights || {})[z])).reduce((a, z) => a + (ZONE_N[z] || 0), 0) / landN : 0, deedCut = clamp(deedShare * (B.noDeed ?? 0.5), 0, 1);   // 無成文契約的土地：照面積比例折減估值
+  const base = goods + gunsV + prodV + toil - aiyu + bld - debt, mid = B.milMid ?? 20, milB = mil < mid ? -(B.milPen ?? 0) * (1 - mil / mid) : (B.milCap || 0) * Math.min(1, (mil - mid) / Math.max(1, (B.milRef || 100) - mid)), price = Math.round(base * B.k * (base > 0 ? (1 + milB) * (1 - deedCut) : 1));   // 武裝 0 打折、到 milMid 不加不減、到 milRef 加滿   // 有武裝，總督府估價時多加幾成
   const tm = Math.max(1, S.joyN || 0), auto = S.joyN ? (S.autoM || 0) / tm : (st.auto ? 1 : 0), rodo = (S.rodoM || 0) / tm,   // 自理、勞働！從開始記錄的那個月算起（joyN＝記錄了幾個月）
     joy = (S.joySum || 0) / Math.max(1, S.joyN || 1), works = (st.works || []).length;
   const origins = new Set(st.people.map((p) => p.origin)).size, firms = (st.debt && st.debt.firm) || 0;
   const A = clamp(auto - rodo, 0, 1), H = clamp((8 - hrs) / 5, 0, 1), J = clamp(joy / 100, 0, 1), C = clamp(works / 30, 0, 1);
   // 結算分數（使用者的公式）：經濟 ×（工時、不快樂、自治的懲罰）＋文化分數
   const aS = Math.max(0, goods + gunsV + prodV + bld - aiyu), pen = H * J * (0.5 + 0.5 * A), cS = S.cult || 0, total = Math.round(aS * pen + cS);   // 經濟＝估價的資產面（現銀貨物、槍砲、產業、建物，扣隘勇線經費），不扣債務、不算武裝加減；文化照點數
-  return { aS, pen, cS, total, H, J, A, mil, gunsV, prodV, toil, yr, aiyu, up, milB, base, hrs, goods, bld, debt, price, auto, rodo, joy, works, origins, firms, pop: st.people.length, born: S.born || 0, score: Math.round(100 * (0.35 * A + 0.3 * H + 0.2 * J + 0.15 * C)) };
+  return { deedShare, deedCut, aS, pen, cS, total, H, J, A, mil, gunsV, prodV, toil, yr, aiyu, up, milB, base, hrs, goods, bld, debt, price, auto, rodo, joy, works, origins, firms, pop: st.people.length, born: S.born || 0, score: Math.round(100 * (0.35 * A + 0.3 * H + 0.2 * J + 0.15 * C)) };
 }
 function reportLines(st, R) {
   const F = endFacts(st, R), y = st.y, pct = (v) => Math.round(v * 100) + '%', ua = st.flags.umberAt ? st.flags.umberAt.split('-').map(Number) : [st.y, st.m];   // Umber 來的年月（蘇澳上岸那則傳聞）
@@ -6563,6 +6916,7 @@ function reportLines(st, R) {
     `估價：現銀與貨物 ${fmt(F.goods)} 圓${F.gunsV >= 1 ? `，槍砲 ${fmt(F.gunsV)} 圓` : ''}${F.prodV >= 1 ? `，產業 ${fmt(F.prodV)} 圓（年產值 ${fmt(F.yr)} 圓，以 ${R.buyout.prodYears ?? 5} 年計）` : ''}${F.toil >= 1 ? `，耐勞加計 ${fmt(F.toil)} 圓` : ''}，建物 ${fmt(F.bld)} 圓，承接債務 ${fmt(F.debt)} 圓。`,
     F.aiyu >= 1 ? `該地與山地人群關係緊張，需增設隘勇線，估計經費 ${fmt(F.aiyu)} 圓，自估值扣除。` : '',
     F.base > 0 && F.milB >= 0.01 ? `該地武裝自衛，守備力 ${fmt(F.mil)}，強行接收需費兵力，估值加計 ${Math.round(F.milB * 100)}%。` : F.base > 0 && F.milB <= -0.01 ? `該地${F.mil < 1 ? '無武裝' : '武裝薄弱'}，可逕行接收，估值折減 ${Math.round(-F.milB * 100)}%。` : '',
+    F.base > 0 && F.deedCut >= 0.01 ? `該地 ${Math.round(F.deedShare * 100)}% 土地無成文契約，僅憑山地頭目口頭許可，權利不明，估值折減 ${Math.round(F.deedCut * 100)}%。` : '',
     F.price > 1 ? `擬以現有資產作價 ${fmt(F.price)} 圓，設立大南澳拓殖株式會社，施以勸業、課稅、定時作息，三年內可望改良。` : '扣除債務後估值為負。總督府仍准以資本一圓設立會社，以示帝國之寬大。',
   ].filter(Boolean);
   const um = [
@@ -6674,11 +7028,11 @@ function surveyPages(F, co) {
     ${row('承接債務', '', F.debt >= 1 ? m(F.debt) : '—')}${F.aiyu >= 1 ? row('隘勇線經費', `內陸緊張 ${Math.round(F.up)}`, m(F.aiyu)) : ''}
     ${row('扣除合計', '', sumD >= 1 ? m(sumD) : '—', 'ds-sub')}
     ${row('差引淨值', '', F.base < 0 ? m(-F.base) : n(F.base), 'ds-sub')}
-    ${adj ? row('武裝加減', `守備力 ${n(F.mil)}`, `${F.milB > 0 ? '＋' : '△ '}${Math.round(Math.abs(F.milB) * 100)}%`) : ''}
+    ${adj ? row('武裝加減', `守備力 ${n(F.mil)}`, `${F.milB > 0 ? '＋' : '△ '}${Math.round(Math.abs(F.milB) * 100)}%`) : ''}${F.base > 0 && F.deedCut >= 0.01 ? row('無契約地', `土地 ${Math.round(F.deedShare * 100)}% 無成文契約`, `△ ${Math.round(F.deedCut * 100)}%`) : ''}
     ${row('估價', '擬作資本額', F.price > 1 ? n(F.price) : '1', 'ds-tot')}
   </tbody></table>`;
   const lines = co.filter((t) => !t.startsWith('估價：'));
-  const isNote = (t) => /隘勇線|守備力|武裝|^擬以|^扣除債務/.test(t);
+  const isNote = (t) => /隘勇線|守備力|武裝|契約|^擬以|^扣除債務/.test(t);
   const ov = lines.filter((t) => !isNote(t)), nt = lines.filter(isNote);
   const seal = '<div class="d-seal">臺灣<br>總督府</div>', pg = (head, ls, tail) => deskPages([`<h4 class="ds-h">${head}</h4>`, ...ls.map((t) => `<p>${esc(t)}</p>`)], [4, ...ls.map((t) => t.length)], 230, tail);
   return [...pg('概況', ov), tab, ...(nt.length ? pg('附記', nt, seal) : [seal])];   // 概況 → 資產評價表 → 附記（蓋印）
@@ -6920,13 +7274,13 @@ function renderModal(it) {
       <p class="v-lede">第四天晚上在會所，他們從船上帶來了幾桌上好的酒菜。辦事員舉杯說要向你致敬，說他在淡水、在中國、在整個亞洲，都沒見過哪個地方這麼快站穩腳跟。</p>
       <p class="v-lede">「塔拉摩的領土恐怕已經容不下你的才能了。」</p>
       <p class="v-lede">「南溪以南，比北邊這兩塊都好，價格我們已經和山裡的頭人談好了。」</p>
-      <p class="v-lede">媽振館的大掌櫃默默拿出幾張早已謄好的合約書。</p></div>
+      <p class="v-lede">媽振館的大掌櫃默默拿出幾張早已謄好的合約書。</p>${o.hong.mul > 1 ? `<p class="v-lede">「聽說南溪以南已經有人在砍樹了。頭人那邊很不高興，價錢只好加 ${Math.round((o.hong.mul - 1) * 100)}%。」</p>` : ''}</div>
       <section class="v-sec"><h3><span>他們的估價</span></h3><div class="v-row"><span>家底（現銀加上可賣的貨，貨照蘇澳灣價八成）</span><b>${fmt(o.hong.A)} 銀</b></div><div class="v-row"><span>每月出產（近 ${(st.prodHist || []).length} 個月平均${prodOf(st) < L2.minProd ? `，不足 ${L2.minProd} 以 ${L2.minProd} 計` : ''}）</span><b>${fmt(o.hong.P)} 銀</b></div>
       ${hasGoods ? '<p class="v-note">先付不足的部分，可以用貨折抵（經濟作物、樟腦、煤、藤、清酒、威士忌），照蘇澳灣價八成計。</p>' : ''}</section>
       <section class="v-sec"><h3><span>土地合約　南溪以南</span></h3><div class="v-offers">
         <div class="v-offer"><div class="v-who">${hongName(st, R)}</div><div class="v-amt">總價 ${fmt(o.hong.down + o.hong.debt + o.hong.short * (L2.shortMul - 1))}</div><ul><li>先付 ${fmt(o.hong.down)}${o.hong.short > 0.5 ? `（只付得出 ${fmt(o.hong.A)}）` : ''}</li><li>再背債 ${fmt(o.hong.debt + o.hong.short * L2.shortMul)}，併入洋行的帳，月息 ${fmt(R.debt.rate * 100, 0)}%</li><li>每季付利息約 ${fmt((o.hong.debt + o.hong.short * L2.shortMul) * R.debt.rate * R.debt.every)}，本金不急</li>${shortTxt(o.hong)}<li>可見度 +${L2.hong.vis}</li></ul><p class="v-say">「利息不高，只要每季準時。我們的船每季都會來。」</p><button type="button" data-act="land2-pick" data-k="hong">簽</button></div>
         <div class="v-offer"><div class="v-who">媽振館</div><div class="v-amt">總價 ${fmt(o.machun.down + o.machun.debt + o.machun.short * (L2.shortMul - 1))}</div><ul><li>先付 ${fmt(o.machun.down)}${o.machun.short > 0.5 ? `（只付得出 ${fmt(o.machun.A)}）` : ''}</li><li>再背債 ${fmt(o.machun.debt + o.machun.short * L2.shortMul)}，月息 ${fmt(M.rate * 100, 0)}%</li><li>每季付利息約 ${fmt((o.machun.debt + o.machun.short * L2.shortMul) * M.rate * M.every)}，本金不急</li>${shortTxt(o.machun)}<li>逾期：每季來人低價收經濟作物、糧食抵利息</li><li>不加可見度</li></ul><p class="v-say">「頭款一時湊不齊也無妨，記在帳上。大家都是做長久生意的。」</p><button type="button" data-act="land2-pick" data-k="machun">簽</button></div>
-        <div class="v-offer"><div class="v-who">自己付</div><div class="v-amt">總價 ${fmt(o.self.down)}</div><ul><li>一次付清 ${fmt(o.self.down)}</li><li>另每年地租 ${fmt(o.self.P * L2.self.rent)} 銀</li><li>每 ${R.lease.self.every} 個月送酒 ${R.lease.self.wine * L2.self.wineMul} 單位給頭目</li><li>地租、送酒沒交齊：內陸緊張上升，夜襲專打南溪以南；拖滿一年，每週都有人來砸</li></ul><p class="v-say">頭目沒看帳本，只說：地讓給你們，酒要照送。</p>${o.self.ok ? '' : `<p class="v-why">家底不夠（差 ${fmt(o.self.down - o.self.A)}）</p>`}<button type="button" data-act="land2-pick" data-k="self"${o.self.ok ? '' : ' disabled'}>簽</button></div>
+        <div class="v-offer"><div class="v-who">自己付</div><div class="v-amt">總價 ${fmt(o.self.down)}</div><ul><li>一次付清 ${fmt(o.self.down)}</li><li>另每年地租 ${fmt(o.self.P * L2.self.rent * o.self.mul)} 銀</li><li>每 ${R.lease.self.every} 個月送酒 ${R.lease.self.wine * L2.self.wineMul} 單位給頭目</li><li>地租、送酒沒交齊：內陸緊張上升，夜襲專打南溪以南；拖滿一年，每週都有人來砸</li></ul><p class="v-say">頭目沒看帳本，只說：地讓給你們，酒要照送。</p>${o.self.ok ? '' : `<p class="v-why">家底不夠（差 ${fmt(o.self.down - o.self.A)}）</p>`}<button type="button" data-act="land2-pick" data-k="self"${o.self.ok ? '' : ' disabled'}>簽</button></div>
       </div></section>
       <div class="v-foot"><button type="button" class="v-later" data-act="land2-pick" data-k="later">這次不開，明年再談</button></div>`;
   } else if (it.kind === 'euca') {
@@ -6939,13 +7293,13 @@ function renderModal(it) {
       </div></section>
       <div class="v-foot"><button type="button" class="v-later" data-act="euca-pick" data-k="later">不買，明年再說</button></div>`;
   } else if (it.kind === 'land') {
-    const L = R.lease, S = ui.landSell || (ui.landSell = {}), P = R.sea;
+    const L = leaseOf(st, R), S = ui.landSell || (ui.landSell = {}), P = R.sea;
     const goods = [['cash', '經濟作物', L.buyCash], ['camphor', '樟腦', P.camphorPrice * L.buyRate], ['rattan', '藤', P.rattanPrice * L.buyRate], ['coal', '煤', P.coalPrice * L.buyRate]].filter(([k]) => (st.res[k] || 0) >= 1);
     const row = ([k, n, pr]) => `<tr><td>${n}</td><td class="num">${fmt(st.res[k], 0)}</td><td class="num">× ${fmt(pr, 1)}</td><td><input type="number" min="0" max="${Math.floor(st.res[k])}" step="1" value="${S[k] || 0}" data-ls="${k}" data-pr="${pr}" aria-label="賣出${n}"></td><td><button type="button" class="v-all" data-act="land-all" data-k="${k}">全部</button></td></tr>`;
     const can3 = st.res.silver >= L.self.silver;
     C.className = 'card visit';
     C.innerHTML = `<div class="v-head"><span class="v-kicker">來訪　${ymLabel(st.y, st.m)}</span><h2 id="mc-title">外地來的船</h2>
-      <p class="v-lede">有船在出海口外下錨。${hongName(st, R)}的人和一位媽振館的掌櫃同船來訪：塔拉摩要往兩溪之間開地，得先和泰雅族部落的頭目簽一份新的土地合約，他們都願意出錢。順便想收購塔拉摩的貨。</p></div>
+      <p class="v-lede">有船在出海口外下錨。${hongName(st, R)}的人和一位媽振館的掌櫃同船來訪：塔拉摩要往兩溪之間開地，得先和泰雅族部落的頭目簽一份新的土地合約，他們都願意出錢。順便想收購塔拉摩的貨。</p>${L.mul > 1 ? `<p class="v-lede">他們聽說塔拉摩已經有人過溪伐木，這回的價錢都加了 ${Math.round((L.mul - 1) * 100)}%。</p>` : ''}</div>
       <section class="v-sec"><h3><span>收購</span><span class="v-have">手上 ${fmt(st.res.silver)} 銀</span></h3>
       ${goods.length ? `<table class="v-sell"><tbody>${goods.map(row).join('')}</tbody></table><div class="v-sellbar"><span>這批共 <b id="ls-total">${fmt(landSellTotal())}</b> 銀</span><button type="button" data-act="land-sell">賣給他們</button></div>` : '<p class="v-note">塔拉摩沒有他們要收的貨。</p>'}
       <p class="v-note">賣不賣都可以，和下面的合約無關。</p></section>
@@ -6955,6 +7309,20 @@ function renderModal(it) {
         <div class="v-offer"><div class="v-who">自己付</div><div class="v-amt">${L.self.silver} 銀</div><ul><li>每 ${L.self.every} 個月送 ${L.self.wine} 單位酒給頭目</li><li>送不足，下季補上，內陸緊張上升</li><li>不欠任何人</li></ul>${can3 ? '' : `<p class="v-why">還差 ${fmt(L.self.silver - st.res.silver)} 銀</p>`}<button type="button" data-act="land-pick" data-k="self"${can3 ? '' : ' disabled'}>簽</button></div>
       </div></section>
       <div class="v-foot"><button type="button" class="v-later" data-act="land-pick" data-k="later">這次不開，明年夏天再談</button></div>`;
+  } else if (it.kind === 'squatwarn') {   // 偷開地的警告
+    const zn = ZONE_NAME[it.z], S = R.squat, ok = (p) => p && !p.child && atHome(p) && canWork(p), old = (a, b) => (a.arrived < b.arrived ? -1 : a.arrived > b.arrived ? 1 : 0);
+    const sp = st.people.find((p) => ok(p) && p.lead && p.nm && p.nm.giv && p.nm.giv.en === NAME_ATWOOK.en) || st.people.find((p) => ok(p) && p.horn) || st.people.filter((p) => ok(p) && p.lead).sort(old)[0] || st.people.filter(ok).sort(old)[0];   // 艾特伍克；不在就荷恩；再不然最早來的頭人、最早來的人
+    C.className = 'card';
+    C.innerHTML = `<div class="card-body"><h2 id="mc-title">沒有合約的地</h2>${sp ? `<p class="hint">${esc(pname(sp))}</p>` : ''}<p class="say">「這座橋過去就是${zn}。那塊地是山上人的獵場，我們既沒有合約，也沒有人承諾過我們。我們當初說好的，不要像漢人那樣，說好的事情不算數。</p><p class="say">「要是樹倒了，蓋起房舍和田園，山上的人一定看得見，他們不會高興的，一定會有所動作，而且會一天比一天糟。到時候恐怕得要再去借鉅款簽土地合約，或是請他們下山來喝酒好好賠罪才能恢復往昔的和平。在那之前，我們自己人心裡也不會好過的。」</p></div><div class="card-actions"><button type="button" data-act="modal-next">不蓋</button><button type="button" class="primary" data-act="squat-go">照樣蓋</button></div>`;
+  } else if (it.kind === 'chief') {   // 頭目來訪：沒有合約
+    const z = st.pendingChief || 2, G = giftOf(st), GF = R.gift, nm = esc(G.chief || CHIEFS[0]), where = z === 3 ? '南溪以南' : '兩溪之間', owe = z === 3 ? GF.landGift2 : GF.landGift1;
+    C.className = 'card visit';
+    C.innerHTML = `<div class="v-head"><span class="v-kicker">來訪　${ymLabel(st.y, st.m)}</span><h2 id="mc-title">${nm} 從山上下來</h2>
+      <p class="v-lede">${nm} 帶著幾個人從山上下來，在會所裡坐了一晚。臨走前他說，${where}的地，塔拉摩的人可以去種。</p></div>
+      <section class="v-sec"><h3><span>土地</span></h3><div class="v-offers">
+        <div class="v-offer"><div class="v-who">${nm}</div><div class="v-amt">${where}</div><ul><li>沒有合約，不付錢</li><li>收下，就欠山上一份禮（${fmt(owe)}），之後的宴會慢慢還</li><li>欠禮 ${GF.lapse} 個月以上，內陸緊張每月 +${GF.shame}</li></ul><button type="button" data-act="chief-pick" data-k="yes">收下</button></div>
+      </div></section>
+      <div class="v-foot"><button type="button" class="v-later" data-act="chief-pick" data-k="later">現在還不用</button></div>`;
   } else if (it.kind === 'artnew') {
     const T = R.art.types[it.k], ex = { story: '颱風那天', song: '收工後的海邊', carve: '從海上來的人', cloth: '會所裡的晚上', paint: '退潮的黑沙灘', photo: '塔拉摩的人' }[it.k] || '';
     C.className = 'card';
@@ -7042,6 +7410,7 @@ function onEvents(ev) {
   if (st.pendingLand && !(modalItem && modalItem.kind === 'land') && !modalQ.some((q) => q.kind === 'land')) { ui.landSell = {}; queueModal({ kind: 'land' }); }
   if (st.pendingEuca && !(modalItem && modalItem.kind === 'euca') && !modalQ.some((q) => q.kind === 'euca')) queueModal({ kind: 'euca' });
   if (st.pendingLand2 && !(modalItem && modalItem.kind === 'land2') && !modalQ.some((q) => q.kind === 'land2')) queueModal({ kind: 'land2' });
+  if (st.pendingChief && !(modalItem && modalItem.kind === 'chief') && !modalQ.some((q) => q.kind === 'chief')) queueModal({ kind: 'chief' });
   if (st.pendingSave && !(modalItem && modalItem.kind === 'save') && !modalQ.some((q) => q.kind === 'save')) queueModal({ kind: 'save' });
   if (st.pendingWreck && !(modalItem && modalItem.kind === 'wreck') && !modalQ.some((q) => q.kind === 'wreck')) queueModal({ kind: 'wreck' });
   if (st.pendingWreckGo && !(modalItem && modalItem.kind === 'wreckGo') && !modalQ.some((q) => q.kind === 'wreckGo')) queueModal({ kind: 'wreckGo' });
@@ -7067,7 +7436,7 @@ function tick() {
   const n0 = st.log.length;
   const ev = subTick(st, R); if (!lazy) { renderTop(); renderLedger(); renderProj(); }
   const popped = new Set((ev || []).filter((e) => e.card).map((e) => e.text));
-  if (!lazy) for (const l of st.log.slice(Math.max(n0, st.log.length - (fast ? 1 : 4)))) if (!popped.has(l.text)) feedPush(l.text);
+  if (!lazy) for (const l of st.log.slice(Math.max(n0, st.log.length - (fast ? 1 : 4)))) if (!l.q && !popped.has(l.text)) feedPush(l.text);
   if (ev && ev.some((e) => e.type === 'month') && (!fast || st.m === 1)) Saves.write('auto', '');   // 極速時一年自動存一次
   if (ev) onEvents(ev); else if (st.pending) onEvents([]);
   else if (!lazy && ui.tab === 'detail' && ['bld', 'build', 'tile'].includes(ui.sel.kind)) { renderSide(); renderLabels(); }
@@ -7094,7 +7463,7 @@ async function playIntro() {
 function beginPlay() {
   ui.started = true; setTimeout(() => { if (st) refreshAll(true); }, 0);
   st.flags['pop:evt_landing'] = 1;
-  queueModal({ kind: 'card', id: 'evt_landing', note: `${st.people.length} 人登陸 Talamo（荷恩、洋人 ${R.start.foreign} 名、噶瑪蘭人 ${st.people.filter((p) => p.origin === 'kav').length} 名）。存糧 ${R.start.food}，材料 ${R.start.wood}，銀 ${R.start.silver}。向美利士洋行永租這片地，欠下 ${R.debt.total} 銀，每 ${R.debt.every} 個月付 ${R.debt.installment} 銀。`, t: ym(st.y, st.m) });
+  queueModal({ kind: 'card', id: 'evt_landing', note: `${st.people.length} 人登陸 Talamo（荷恩、洋人 ${R.start.foreign} 名、噶瑪蘭人 ${st.people.filter((p) => p.origin === 'kav').length} 名）。存糧 ${R.start.food}，材料 ${R.start.wood}，銀 ${R.start.silver}。向美利士洋行借了 ${R.debt.total} 銀，和當地原住民簽下這片地的永租合約。\n每 ${R.debt.every} 個月要還款一次。`, t: ym(st.y, st.m) });
   setSpeed(1);
 }
 function doOrder(kind, args, quiet) {
@@ -7143,7 +7512,14 @@ function focusTile(fx, fy) {
 }
 function toVillage() { if (ui.map !== 'village') { ui.map = 'village'; updateMapTabs(); } }
 function selectBld(id, opts = {}) { const b = bldById(st, id); if (!b) return; ui.sel = { kind: 'bld', id }; ui.tab = 'detail'; ui.drawer = opts.drawer !== false; ui.armed = null; toVillage(); const c = bCenter(b); focusTile(c[0], c[1]); renderLabels(); renderSide(true); }
-function selectTile(x, y) { ui.sel = { kind: 'tile', x, y }; ui.tab = 'detail'; ui.drawer = false; ui.armed = null; toVillage(); renderLabels(); renderSide(true); }
+function selectTile(x, y) {
+  const same = ui.sel.kind === 'tile' && ui.sel.x === x && ui.sel.y === y && !ui.tileHide;   // 再點同一格：收起來
+  ui.sel = { kind: 'tile', x, y }; ui.tab = 'detail'; ui.drawer = false; ui.armed = null; ui.tileHide = same; toVillage(); renderLabels(); renderSide(true);
+  if (!same) tilePopTimer();
+}
+function tilePopTimer() {   // 地塊小框：幾秒後自己收起來；滑鼠停在框上就不收
+  clearTimeout(ui.tileT); ui.tileT = setTimeout(() => { if (ui.sel.kind !== 'tile' || ui.tileHide) return; if (document.querySelector('#labels .tilepop:hover')) return tilePopTimer(); ui.tileHide = true; renderLabels(); }, 2600);
+}
 function openBuild() { ui.buildBar = true; if (ui.place) setPlace(null); toVillage(); renderBuildBar(); }
 function openPlans() { ui.sel = { kind: 'build' }; ui.tab = 'detail'; ui.drawer = true; ui.armed = null; toVillage(); renderLabels(); renderSide(true); $('#side').scrollTop = 0; }
 function turnPlace() {   // 擺放中轉向（R 鍵或建造列的按鈕）
@@ -7204,6 +7580,7 @@ function villageTap(tile) {
     const type = ui.place.type, rot = ui.place.rot || 0, [W, H] = dimsOf(type, rot), mv = ui.place.move, at = fitAt(st, type, tx, ty, mv, rot);
     if (!at) { toast(canPlace(st, type, clamp(tx, 0, MX - W), clamp(ty, 0, MY - H), mv, rot) || '這裡放不下'); return; }
     if (mv) { if (doOrder('move', { id: mv, x: at.x, y: at.y, rot })) { ui.place = null; $('#map-wrap').classList.remove('placing'); selectBld(mv, { drawer: false }); renderBuildBar(); } return; }
+    if (type === 'bridge' && !bridgeNear(st, at.x, at.y)) { const z = squatTarget(st, at.x, at.y); if (z && !(st.squatWarned || {})[z]) { queueModal({ kind: 'squatwarn', z, x: at.x, y: at.y, rot }); return; } }   // 偷開地：第一次先警告
     const r = doOrder('build', { type, x: at.x, y: at.y, rot });
     if (r && (type === 'road' || type === 'road2' || type === 'hut')) { const tk = type === 'hut' ? 'hutTip' : 'roadTip'; if (!ui[tk]) { ui[tk] = 1; toast(type === 'hut' ? '繼續點下一格蓋小屋；右鍵或 Esc 結束。' : '繼續點下一格鋪路；右鍵或 Esc 結束。'); } ui.placeKey = ''; renderBuildBar(); }   // 鋪路、蓋小屋：連續點
     else if (r) { ui.place = null; $('#map-wrap').classList.remove('placing'); selectBld(r.id, { drawer: false }); renderBuildBar(); }
@@ -7338,7 +7715,7 @@ function bindEvents() {
   });
   for (const b of $$('.side-tabs button')) b.addEventListener('click', () => { if (ui.drawer && ui.tab === b.dataset.tab) ui.drawer = false; else { ui.tab = b.dataset.tab; ui.drawer = true; } ui.armed = null; renderSide(true); $('#side').scrollTop = 0; });
   $('#drawer-x').addEventListener('click', () => { ui.drawer = false; renderSide(true); });
-  $('#ledger').addEventListener('click', (e) => { if (e.target.closest('[data-more]')) { ui.more = !ui.more; renderLedger(); } });
+  $('#ledger').addEventListener('click', (e) => { if (e.target.closest('#joypet')) return; if (e.target.closest('[data-more]')) { ui.more = !ui.more; renderLedger(); } });
   $('#buildbar').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.bar === 'close') { ui.buildBar = false; setPlace(null); renderBuildBar(); return; }
@@ -7541,7 +7918,8 @@ function act(name, ds) {
     case 'turn-bld': doOrder('turn', { id: ds.id }); break;
     case 'move-bld': { const b = bldById(st, ds.id); if (canMove(st, b)) setPlace(famOf(b.t), b.id); break; }
     case 'place-cancel': setPlace(null); break;
-    case 'build-here': { const r = doOrder('build', { type: ds.type, x: +ds.x, y: +ds.y }); if (r) selectBld(r.id, { drawer: false }); break; }
+    case 'build-here': { if (ds.type === 'bridge' && !bridgeNear(st, +ds.x, +ds.y)) { const z = squatTarget(st, +ds.x, +ds.y); if (z && !(st.squatWarned || {})[z]) { queueModal({ kind: 'squatwarn', z, x: +ds.x, y: +ds.y, rot: 0 }); break; } }   // 從地塊直接蓋竹橋也要先警告
+      const r = doOrder('build', { type: ds.type, x: +ds.x, y: +ds.y }); if (r) selectBld(r.id, { drawer: false }); break; }
     case 'build-up': { const r = doOrder('build', { type: ds.type, id: ds.id }); if (r) selectBld(r.id); break; }
     case 'sel-bld': selectBld(ds.id); break;
     case 'auto-guard': doOrder('autoAssign', { jobs: ['guard'] }); break;
@@ -7569,13 +7947,13 @@ function act(name, ds) {
       nextModal(); refreshAll(true); break;
     }
     case 'land-pick': {
-      const L = R.lease, k = ds.k;
+      const L = leaseOf(st, R), k = ds.k;
       if (k === 'later') { st.pendingLand = 0; st.flags.land1Next = st.stats.months + L.retry; logLine(st, '這次沒有簽土地合約。來訪的人說明年夏天再來。'); nextModal(); refreshAll(true); break; }
       if (k === 'self' && st.res.silver < L.self.silver) break;
       if (k === 'hong') { st.debt.owed += L.hong.debt; st.res.silver += L.hong.give; st.clocks.vis = clamp(st.clocks.vis + L.hong.vis, 0, 150); }
       else if (k === 'machun') st.debt2 = { owed: L.machun.debt, arrears: 0, nextAt: st.stats.months + L.machun.every, paid: 0, late: 0, period: 0 };
       else { st.res.silver -= L.self.silver; st.wine = { per: L.self.wine, every: L.self.every, nextAt: st.stats.months + L.self.every, owe: 0 }; }
-      st.rights[2] = 1; st.zones[2] = 1; st.terrBox = null; st.pendingLand = 0;
+      st.rights[2] = 1; st.zones[2] = 1; st.terrBox = null; st.pendingLand = 0; squatEnd(st, 2);
       logLine(st, `和泰雅族部落的頭目簽了新的土地合約（${{ hong: hongName(st, R) + '出錢', machun: '媽振館出錢', self: '自己付' }[k]}）。`);
       toast('合約簽好了，兩溪之間可以建設了。'); nextModal(); refreshAll(true); break;
     }
@@ -7592,7 +7970,7 @@ function act(name, ds) {
     case 'al-more': ui.more = true; renderLedger(); break;
     case 'al-hall': { const h = hallOf(st); if (h) selectBld(h.id); break; }
     case 'raze-toggle': setRaze(!ui.razing); break;
-    case 'rodo-toggle': st.rodo = !st.rodo; toast(st.rodo ? '你發佈了全員生產動員令' : '動員中止'); refreshAll(true); break;
+    case 'rodo-toggle': st.rodo = !st.rodo; if (st.rodo && R.rodo.joy && st.rodoHitM !== st.stats.months) { st.rodoHitM = st.stats.months; for (const p of st.people) p.morale = clamp(p.morale - R.rodo.joy, 0, 100); }   // 同一個月內開關再多次，只扣一次 toast(st.rodo ? '你發佈了全員生產動員令' : '動員中止'); refreshAll(true); break;
     case 'auto-toggle': st.auto = !st.auto; toast(st.auto ? '自理：大家自己分工，夠用就收工。' : '自理關閉：人手由你派（點建築指定，或按「派遣」）。'); refreshAll(true); break;
     case 'do-auto': doOrder('autoAssign', {}); break;
     case 'do-recall': doOrder('recallAll', {}); break;
@@ -7603,7 +7981,7 @@ function act(name, ds) {
     case 'del-slot': if (arm('del:' + ds.k)) { Saves.del(ds.k); ui.armed = null; renderSide(true); } break;
     case 'new-game': if (arm('newgame')) { ui.armed = null; ui.drawer = false; startGame(newSeed()); queueModal({ kind: 'title' }); } break;
     case 'title-load': nextModal(); ui.tab = 'save'; ui.drawer = true; renderSide(true); break;
-    case 'feast': { const r = doOrder('feast', {}, true); if (r) queueModal({ kind: 'card', id: 'evt_feast', note: r.msg, t: ym(st.y, st.m) }); break; }
+    case 'feast': { const r = doOrder('feast', { mtn: ds.k === 'mtn', fix: ds.k === 'fix' ? +ds.z : 0 }, true); if (r) { petParty(); queueModal({ kind: 'card', id: 'evt_feast', note: r.msg, t: ym(st.y, st.m) }); } break; }
     case 'cult-unlock': { const c = CULT_MAP[ds.id], why = c && cultWhy(st, c); if (why) { toast(why); break; } doOrder('cultUnlock', { id: ds.id }); break; }
     case 'open-cult': ui.tab = 'cult'; ui.drawer = true; renderSide(true); break;
     case 'prio': doOrder('prio', { id: ds.id }); break;
@@ -7662,10 +8040,17 @@ function act(name, ds) {
       const extra = Math.max(0, left) * L2.shortMul;
       if (k === 'hong') { const add = o.debt + extra; st.debt.owed += add; st.clocks.vis = clamp(st.clocks.vis + L2.hong.vis, 0, 150); }
       else if (k === 'machun') { const add = o.debt + extra; if (st.debt2) st.debt2.owed += add; else st.debt2 = { owed: add, arrears: 0, nextAt: st.stats.months + R.lease.machun.every, paid: 0, late: 0, period: 0 }; }
-      else { st.rent = { per: Math.round(o.P * L2.self.rent), every: 12, nextAt: st.stats.months + 12, owe: 0 }; if (st.wine) st.wine.per *= L2.self.wineMul; else st.wine = { per: R.lease.self.wine * L2.self.wineMul, every: R.lease.self.every, nextAt: st.stats.months + R.lease.self.every, owe: 0 }; }
-      st.rights[3] = 1; st.zones[3] = 1; st.terrBox = null; st.pendingLand2 = 0;
+      else { st.rent = { per: Math.round(o.P * L2.self.rent * o.mul), every: 12, nextAt: st.stats.months + 12, owe: 0 }; if (st.wine) st.wine.per *= L2.self.wineMul; else st.wine = { per: R.lease.self.wine * L2.self.wineMul, every: R.lease.self.every, nextAt: st.stats.months + R.lease.self.every, owe: 0 }; }
+      st.rights[3] = 1; st.zones[3] = 1; st.terrBox = null; st.pendingLand2 = 0; squatEnd(st, 3);
       logLine(st, `和頭目簽了南溪以南的合約（${{ hong: hongName(st, R) + '出錢', machun: '媽振館出錢', self: '自己付' }[k]}）：先付 ${fmt(o.down)}${took.length ? `，其中收走${took.join('、')}` : ''}${extra > 0.5 ? `，付不出的 ${fmt(left)} 加五成併入債` : ''}。`);
       toast('合約簽好了，南溪以南可以建設了。'); nextModal(); refreshAll(true); break;
+    }
+    case 'squat-go': { const it = modalItem; if (!it || it.kind !== 'squatwarn') break; (st.squatWarned = st.squatWarned || {})[it.z] = 1; nextModal(); const r = doOrder('build', { type: 'bridge', x: it.x, y: it.y, rot: it.rot || 0 }); if (r) { ui.place = null; $('#map-wrap').classList.remove('placing'); selectBld(r.id, { drawer: false }); renderBuildBar(); } break; }
+    case 'chief-pick': {
+      const z = st.pendingChief, G = giftOf(st), GF = R.gift; if (!z) { nextModal(); break; }
+      if (ds.k === 'yes') { const owe = z === 3 ? GF.landGift2 : GF.landGift1, where = z === 3 ? '南溪以南' : '兩溪之間'; st.rights[z] = 1; st.zones[z] = 1; st.terrBox = null; (st.noDeed = st.noDeed || {})[z] = 1; G.bal -= owe; G.backAt = null; if (z === 3) { st.flags.land2Due = 0; st.pendingLand2 = 0; } else st.pendingLand = 0; logLine(st, `${G.chief} 讓塔拉摩去種${where}的地。塔拉摩欠山上一份禮（${fmt(owe)}）。`); toast(`${where}可以建設了。`); }
+      else { G.nextVisit = st.stats.months + GF.retry; logLine(st, `${G.chief} 說，那以後再說。`); }
+      st.pendingChief = 0; nextModal(); refreshAll(true); break;
     }
     case 'ds-flip': if (modalItem && modalItem.kind === 'buyout') { const p = modalItem.pos[ds.k]; p.pg = Math.max(0, (p.pg || 0) + +ds.d); deskSfx('flip'); renderModal(modalItem); } break;
     case 'buy-ask': if (modalItem && modalItem.kind === 'buyout' && !modalItem.sealed) { modalItem.ask = ds.k; modalItem.strokes = []; deskSfx('press'); renderModal(modalItem); } break;
@@ -7920,7 +8305,7 @@ function frame(now) {
   const dt = Math.min(0.25, (now - lastFrame) / 1000);
   lastFrame = now;
   const step = Math.max(0.1, R.time.secondsPerDay);
-  if (st && ui.started && !modalOpen && !modalQ.length && !((ui.holdUntil || 0) > now) && (st.pending || st.over || st.pendingLand || st.pendingEuca || st.pendingLand2 || st.pendingSave || st.pendingWreck || st.pendingWreckGo || st.pendingRoad != null || st.pendingMig || st.pendingBuy || (st.namePending && st.namePending.length))) {
+  if (st && ui.started && !modalOpen && !modalQ.length && !((ui.holdUntil || 0) > now) && (st.pending || st.over || st.pendingLand || st.pendingEuca || st.pendingLand2 || st.pendingChief || st.pendingSave || st.pendingWreck || st.pendingWreckGo || st.pendingRoad != null || st.pendingMig || st.pendingBuy || (st.namePending && st.namePending.length))) {
     if (!ui.revive || now - ui.revive > 600) {   // 每 0.6 秒最多檢查一次
       ui.revive = now;
       if (st.pending && !st.missions.some((m) => m.id === st.pending.mission)) st.pending = null;   // 船已經不在：這份候選人名單作廢
